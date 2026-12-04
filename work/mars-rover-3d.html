@@ -1,0 +1,160 @@
+﻿h!DOCTYPE html>
+hhtml lang="en">
+hhead>
+  hmeta charset="UTF-8">
+  hmeta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  hmeta name="theme-color" content="#08080b">
+  htitle>Mars Rover 3D — Dominic Jamil · SHADOW TRACK 影轨h/title>
+  hmeta name="description" content="A browser-native red-planet experience with a six-wheel rover, procedural terrain, seven zones, dynamic weather and a complete mission loop.">
+  hmeta property="og:title" content="Mars Rover 3D — SHADOW TRACK 影轨">
+  hmeta property="og:description" content="A planet you can drive. Real-time 3D, procedural systems and a complete mission loop.">
+  hmeta property="og:type" content="article">
+  hmeta property="og:image" content="../assets/img/event-horizon-og.jpg">
+  hlink rel="icon" href="../favicon.svg" type="image/svg+xml">
+  hlink rel="stylesheet" href="../assets/css/base.css">
+  hlink rel="stylesheet" href="../assets/css/pages.css">
+h/head>
+hbody class="page page--b">
+  ha class="skip-link" href="#main">Skip to case studyh/a>
+  hdiv class="grain" aria-hidden="true">h/div>
+  hdiv class="track-rule" aria-hidden="true">hspan>h/span>hspan>h/span>h/div>
+
+  hheader class="site-header">
+    ha class="brand" href="../index.html" aria-label="SHADOW TRACK 影轨 — home">
+      hspan class="brand__mark" aria-hidden="true">hi>h/i>hi>h/i>h/span>
+      hspan class="brand__text">SHADOW TRACKhsmall lang="zh">影轨 · DOMINIC JAMILh/small>h/span>
+    h/a>
+    hnav class="site-nav" aria-label="Primary navigation">
+      ha href="index.html" aria-current="page">Workh/a>
+      ha href="../about.html">Abouth/a>
+      ha href="../lab.html">Labh/a>
+      ha href="../contact.html">Contacth/a>
+    h/nav>
+    hbutton class="menu-button" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu">Menuh/button>
+  h/header>
+  hnav class="mobile-nav" id="mobileMenu" aria-label="Mobile navigation" hidden>
+    ha href="index.html" aria-current="page">Workh/a>
+    ha href="../about.html">Abouth/a>
+    ha href="../lab.html">Labh/a>
+    ha href="../contact.html">Contacth/a>
+    ha href="../archive/electric-editorial/index.html">Archive ↗h/a>
+  h/nav>
+
+  hmain id="main">
+    hsection class="case-hero">
+      hdiv class="shell">
+        hdiv class="case-hero__grid">
+          hdiv>
+            hp class="eyebrow eyebrow--accent">System 03 / Real-time explorationh/p>
+            hh1>Mars Roverhem>3Dh/em>h/h1>
+          h/div>
+          hdiv class="case-hero__side">
+            hp class="case-hero__cn" lang="zh">红色静默h/p>
+            hp class="case-hero__lead">Red Starbase: a pure-browser 3D experience where a six-wheel rover crosses a stylised Mars base, completes missions and witnesses a launch.h/p>
+          h/div>
+        h/div>
+        hdiv class="case-meta">
+          hdiv>hspan>Roleh/span>hstrong>Creator / Real-time 3Dh/strong>h/div>
+          hdiv>hspan>Stackh/span>hstrong>Three.js · WebGL2 · Blender · WebAudioh/strong>h/div>
+          hdiv>hspan>Assetsh/span>hstrong>13 procedural GLB modelsh/strong>h/div>
+          hdiv>hspan>Modeh/span>hstrong>Desktop + Mobile / Adaptive qualityh/strong>h/div>
+        h/div>
+      h/div>
+    h/section>
+
+    hdiv class="shell">
+      hfigure class="plate plate--mars case-plate">
+        himg src="../assets/img/world-red-silence.webp" alt="Red Silence viewport: a six-wheel rover on a red planet">
+        hfigcaption>Fig. 01 — Red Silence viewporth/figcaption>
+      h/figure>
+    h/div>
+
+    hsection class="section">
+      hdiv class="shell case-layout">
+        hnav class="case-toc" aria-label="Case study sections">
+          ha href="#problem">01 / Problemh/a>
+          ha href="#world">02 / Worldh/a>
+          ha href="#mission">03 / Missionh/a>
+          ha href="#tech">04 / Techh/a>
+          ha href="#outcome">05 / Outcomeh/a>
+          ha href="#links">06 / Linksh/a>
+        h/nav>
+        hdiv class="case-content">
+          hsection id="problem">
+            hh2>The problemh/h2>
+            hp>A 3D scene is not an experience. The goal was to build a place with a reason to move, a vehicle that feels physical, and a loop that gives exploration a shape.h/p>
+            hp>Red Starbase combines driving, inspection, repair, sampling and a final launch into one continuous browser experience. The technical constraint was equally important: no npm requirement for the zero-dependency path, no external runtime services, and a mobile mode that remains playable.h/p>
+          h/section>
+
+          hsection id="world">
+            hh2>The worldh/h2>
+            hdiv class="stat-grid">
+              hdiv>hstrong>7h/strong>hspan>Zonesh/span>h/div>
+              hdiv>hstrong>13h/strong>hspan>Blender assetsh/span>h/div>
+              hdiv>hstrong>4h/strong>hspan>Weather / time statesh/span>h/div>
+            h/div>
+            hul>
+              hli>Launch pad and Mechazilla-style towerh/li>
+              hli>Production bays and welding sparksh/li>
+              hli>Cryogenic tanks and pipe corridorsh/li>
+              hli>Habitat domes and solar arraysh/li>
+              hli>Open sample fields and abandoned wreckageh/li>
+              hli>Dust-storm regionh/li>
+              hli>Night-sky observation pointh/li>
+            h/ul>
+            hp>Terrain, sky, materials, particles and audio are procedural. The landmark models are generated by a Blender Python script and exported as compact GLB assets.h/p>
+          h/section>
+
+          hsection id="mission">
+            hh2>The mission looph/h2>
+            hp>Inspect the launch infrastructure, repair a tank leak, collect six samples and return to the observation deck. Collecting the samples opens the launch window, so the reward is tied to exploration rather than a menu button.h/p>
+            hdiv class="code-block">inspect → repair → sample → return → launch
+WASD / arrows · Space handbrake · E interact · P photo · T storm · N nighth/div>
+            hp>Touch controls mirror the full mission on mobile, including a long-press repair interaction that avoids a dead end on smaller screens.h/p>
+          h/section>
+
+          hsection id="tech">
+            hh2>Technical systemh/h2>
+            hul>
+              hli>Three.js 0.169 with a vendored WebGL2 runtimeh/li>
+              hli>Terrain and vehicle physics read the same surface functionh/li>
+              hli>Elastic chase camera with speed-based FOV and trauma shakeh/li>
+              hli>SSAO, depth of field, bloom and a custom final gradeh/li>
+              hli>Instanced rocks, merged geometry and per-object cullingh/li>
+              hli>Adaptive quality tiers driven by device capability and frame rateh/li>
+              hli>WebAudio engine, wind, radio, leak and launch layersh/li>
+            h/ul>
+            hdiv class="code-block">surfaceAt(x, z) → mesh · physics · camera · collision · checkpoints
+One source of truth for the ground.h/div>
+          h/section>
+
+          hsection id="outcome">
+            hh2>The outcomeh/h2>
+            hp>A complete real-time experience with a public demo, reproducible Blender asset pipeline, documented controls and an honest verification record. The Red Silence viewport on this site distils the project into a single planet and rover before the full case study opens.h/p>
+          h/section>
+
+          hsection id="links">
+            hh2>Enter the projecth/h2>
+            hdiv class="project-card__actions">
+              ha class="button button--accent" href="https://github.com/funny8kids/mars-rover-3d" target="_blank" rel="noopener">GitHub hb>↗h/b>h/a>
+              ha class="button" href="https://red-starbase-wgmag3xoh66.qoder.website/" target="_blank" rel="noopener">Live demo hb>↗h/b>h/a>
+              ha class="button" href="index.html">All work hb>↗h/b>h/a>
+            h/div>
+          h/section>
+        h/div>
+      h/div>
+    h/section>
+  h/main>
+
+  hfooter class="site-footer">
+    hspan>Dominic Jamil © hspan data-year>2026h/span>h/span>
+    hp>Independent creative developer · based on the open webh/p>
+    hdiv class="footer-links">
+      ha href="https://github.com/funny8kids" target="_blank" rel="noopener">GitHub ↗h/a>
+      ha href="mailto:funny8kids@proton.me">Email ↗h/a>
+      ha href="index.html">All work ↗h/a>
+    h/div>
+  h/footer>
+  hscript src="../assets/js/pages.js">h/script>
+h/body>
+h/html>

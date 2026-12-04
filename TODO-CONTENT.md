@@ -1,29 +1,50 @@
-# 待补内容清单（需要你提供真实信息）
+# 待补内容清单 · SHADOW TRACK
 
-这些是站点里的占位/示例内容，我**没有替你编造**，需要你填入真实资料后，获奖级文案才真正成立。
-每一条都标注了它出现的位置，方便你按图索骥。
+站点已使用仓库中的真实项目、GitHub 与邮箱信息;未提供的信息一律没有编造。
+以下内容仍可由主人补充。
 
 ## 个人信息
-- [x] **昵称/姓名** —— `张三` 已替换为 `dominicjamil`（`index.html` 的 `<title>`、页脚 `©`、hero 署名、结构化数据）。
-- [x] **邮箱** —— `hi@funny8kids.dev` 已替换为 `dominicjamil404@gmail.com`（页脚按钮、移动菜单、JSON-LD）。
-- [ ] **职位一句话** —— 首页 hero 简介里"前端开发者"等，可按需精修。
-- [ ] **头像/个人形象** —— 若有真实头像或不再用几何体占位。
 
-## 作品 / 项目
-- [ ] **每个项目的真实标题与链接** —— `#work` 区 5 张 `deck-card`（`index.html` 第 271–287 行）以及 `more-list`（300–308 行：VECTOR SYMBOLS / COLOR LAB / MOTION 备忘 / CLI WEATHER / 个人博客 / RESUME SITE）。
-- [ ] **每个项目的截图/封面** —— `deck-card__media img` 当前为占位图。
-- [ ] **case study 文案** —— 问题 → 过程 → 方案 → 量化结果（现在只有标题占位）。
+- [x] 名字:`Dominic Jamil`
+- [x] 邮箱:`funny8kids@proton.me`
+- [x] GitHub:`funny8kids`
+- [x] 定位:independent creative developer / AI systems · infrastructure · real-time 3D
+- [ ] 正式照片可替换 About 页的两轨图示
+- [ ] 真实工作经历、客户或合作方信息
 
-## 经历 / 评价
-- [ ] **工作经历** —— `#about` / experience 区（`张三`、`星舟科技` 等为示例，`exp-row`）。
-- [ ] **统计数字** —— 关于区 CountUp 的 `.stat strong` 数值（如项目数、年数）为占位，需填入真实数字。
-- [ ] **评价引语** —— `#voices` 三条 quote（`某创业公司 CEO`、`设计负责人`、`开源社区用户` 为占位）换成真实客户/同事评价。
+## 图志 (atlas)
 
-## 联系 / 社交
-- [x] **真实邮箱** —— 已填入 `dominicjamil404@gmail.com`（页脚、移动菜单、JSON-LD）。
-- [ ] **社交链接** —— GITHUB（已填 `funny8kids`）、BILIBILI、掘金 三个链接是示例，换成你的真实主页。
+- [x] 14 个公开仓库的真实名称、语言、星数与 README 摘要
+- [x] 每个仓库的生成式徽记(由仓库名哈希决定,永不复用)
+- [ ] 若某些仓库改名或转私有,需同步更新 `assets/js/repos.js`
+- [ ] 可补充仓库的真实截图(当前三张图版为生成式研究图,已注明)
 
-## 彩蛋
-- [ ] **口令 `2026` 解锁的"秘密项目"** —— 现在解锁后显示"SECRET LAB"，可换成你真正想展示的隐藏项目。
+## 旗舰项目
 
-填完以上任意一项，`git commit` 即可；我不会擅自编造你的真实经历与数据。
+- [x] ShadowSurf:AI 原生浏览器,人机双轨的 Agent 工作台
+- [x] open-math-agents:未解数学问题登记处,多智能体研究
+- [x] AI Agent Handbook:220 页 / 21 章 / 6 个离线实验
+- [x] Auto DevOps:detect → analyse → repair 闭环
+- [x] Mars Rover 3D / Red Starbase:7 个区域 / 13 个程序化资产
+- [x] wechat-ai-passager(稿匠):人在回路的单机写作工具
+- [ ] 可补充这些项目的线上 Demo 链接与运行截图
+
+## Lab
+
+- [x] AI Agent Handbook 的离线实验
+- [x] Auto DevOps 的巡检与剧本模块
+- [x] Mars Rover 的程序化资产管线
+- [x] 本站的 WebGL / WebAudio / 无头浏览器探针工具链
+- [ ] 后续可增加独立实验页面与源码链接
+
+## 联系与社交
+
+- [x] 邮箱与 GitHub
+- [x] 本地信号表单,仅保存于当前浏览器
+- [ ] Bilibili、掘金、X 等真实社交主页(当前不展示占位链接)
+
+## 旧版
+
+- [x] Electric Editorial 完整保留在 `archive/electric-editorial/`
+- [x] 原 3D 温室完整保留在 `archive/`
+- [x] 旧设计文档保留在 `archive/electric-editorial/DESIGN-V2.md`

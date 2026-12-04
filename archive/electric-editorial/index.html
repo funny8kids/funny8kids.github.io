@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F2F0E9">
+  <title>Dominic Jamil — Creative Developer</title>
+  <meta name="description" content="Creative developer working between code, systems and play. Selected work by Dominic Jamil.">
+  <meta property="og:title" content="Dominic Jamil — Complex, made playful.">
+  <meta property="og:description" content="Creative developer working between code, systems and play.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/og-cover-v2.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/ClashDisplay-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  <script>
+    try {
+      const theme = localStorage.getItem('dj-theme');
+      if (theme === 'ink' || theme === 'paper') document.documentElement.dataset.theme = theme;
+    } catch (_) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
+  <div class="page-progress" aria-hidden="true"><i id="pageProgress"></i></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="Dominic Jamil home">
+      <span class="brand__mark">DJ</span>
+      <span class="brand__name">DOMINIC<br>JAMIL</span>
+    </a>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <a href="#work" data-i18n="navWork">作品</a>
+      <a href="#about" data-i18n="navAbout">关于</a>
+      <a href="#notes" data-i18n="navNotes">手记</a>
+      <a href="#contact" data-i18n="navContact">联系</a>
+      <a class="nav-archive" href="../index.html" data-i18n="navArchive">旧版档案 ↗</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-status"><i></i><span data-i18n="status">OPEN TO CURIOUS PROBLEMS</span></span>
+      <button class="icon-button" id="themeToggle" type="button" aria-label="切换主题" data-i18n-aria="themeToggle">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+      </button>
+      <button class="lang-button" id="langToggle" type="button" aria-label="Switch language">中 <span>/</span> EN</button>
+      <button class="menu-button" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="打开菜单" data-i18n-aria="menuOpen"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="hero__eyebrow"><span>CREATIVE DEVELOPER</span><span>PORTFOLIO / 2026</span></p>
+        <h1 class="hero__title" id="heroTitle">
+          <span class="line"><span data-i18n="heroLine1">复杂系统，</span></span>
+          <span class="line line--serif"><em data-i18n="heroLine2">有趣表达。</em></span>
+          <span class="line"><span data-i18n="heroLine3">让代码被感知。</span></span>
+        </h1>
+        <div class="hero__bottom">
+          <p data-i18n="heroLead">我是 Dominic Jamil。用代码、3D 与叙事，把抽象问题变成清晰、好玩、值得记住的体验。</p>
+          <a class="circle-link" href="#work" aria-label="View selected work"><span data-i18n="heroCta">查看作品</span><b aria-hidden="true">↘</b></a>
+        </div>
+      </div>
+      <div class="core-stage" aria-hidden="true">
+        <canvas id="coreCanvas"></canvas>
+        <div class="core-fallback"><span></span></div>
+        <p class="core-label"><span>LIVE OBJECT</span><span>DRAG / CLICK</span></p>
+      </div>
+      <div class="hero__side" aria-hidden="true">CODE · SYSTEMS · PLAY · 2026</div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>CREATIVE DEVELOPMENT</span><b>✳</b><span>WEBGL</span><b>✳</b><span>OPEN SOURCE</span><b>✳</b><span>DIGITAL EXPERIENCES</span><b>✳</b>
+        <span>CREATIVE DEVELOPMENT</span><b>✳</b><span>WEBGL</span><b>✳</b><span>OPEN SOURCE</span><b>✳</b><span>DIGITAL EXPERIENCES</span><b>✳</b>
+      </div>
+    </div>
+
+    <section class="manifesto section" id="about" aria-labelledby="manifestoTitle">
+      <div class="section-head">
+        <p><span>01</span> / <span data-i18n="aboutLabel">关于</span></p>
+        <p data-i18n="aboutKicker">PROFILE / APPROACH</p>
+      </div>
+      <div class="manifesto__grid">
+        <figure class="manifesto__portrait reveal">
+          <img src="assets/img/avatar.svg" alt="Dominic Jamil 插画肖像" loading="lazy">
+          <figcaption><span>FIG. 01</span><span data-i18n="portraitCaption">开发者 / 系统思考者 / 玩家</span></figcaption>
+        </figure>
+        <div class="manifesto__copy">
+          <h2 id="manifestoTitle" class="reveal"><span data-i18n="manifestoLine1">代码是材料，</span><em data-i18n="manifestoLine2">好奇心是命题。</em></h2>
+          <p class="reveal" data-i18n="manifestoBody">我在工程与设计的交界处工作。喜欢把复杂系统拆开，再用清晰的结构、恰当的动效和一点玩心重新组装。好的体验不应该让人注意到技术，而应该让人记得那一刻。</p>
+          <div class="manifesto__meta reveal">
+            <span data-i18n="meta1">BASED ON THE OPEN WEB</span>
+            <span data-i18n="meta2">WORKING WORLDWIDE</span>
+            <a href="https://github.com/funny8kids" target="_blank" rel="noopener">GITHUB ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="work section" id="work" aria-labelledby="workTitle">
+      <div class="section-head">
+        <p><span>02</span> / <span data-i18n="workLabel">作品</span></p>
+        <p data-i18n="workKicker">SELECTED SYSTEMS / 2024—2026</p>
+      </div>
+      <div class="work__intro reveal">
+        <h2 id="workTitle" data-i18n="workTitle">被种下的三个系统。</h2>
+        <p data-i18n="workLead">不是模板化的项目卡片，而是三种不同的问题：知识如何生长、系统如何自愈、探索如何发生。</p>
+      </div>
+
+      <div class="project-list">
+        <a class="project-row reveal" href="https://github.com/funny8kids/ai-agent-handbook" target="_blank" rel="noopener" data-preview="assets/img/lumen.svg">
+          <span class="project-row__no">01</span>
+          <div class="project-row__title"><h3>AI Agent<br>Handbook</h3><img class="project-row__thumb" src="assets/img/lumen.svg" alt="" loading="lazy"></div>
+          <div class="project-row__info"><p data-i18n="project1Body">从注意力机制到多智能体协作，一本从第一性原理生长到生产实践的花园地图册。</p><ul><li>LLM</li><li>AGENTS</li><li>RAG</li></ul></div>
+          <span class="project-row__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="project-row reveal" href="https://github.com/funny8kids/Auto-DevOps" target="_blank" rel="noopener" data-preview="assets/img/orbit.svg">
+          <span class="project-row__no">02</span>
+          <div class="project-row__title"><h3>Auto<br>DevOps</h3><img class="project-row__thumb" src="assets/img/orbit.svg" alt="" loading="lazy"></div>
+          <div class="project-row__info"><p data-i18n="project2Body">像自愈的生态系统一样，让部署、监控与修复在 TypeScript 管道里安静运转。</p><ul><li>TYPESCRIPT</li><li>CI/CD</li><li>AUTOMATION</li></ul></div>
+          <span class="project-row__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="project-row reveal" href="https://github.com/funny8kids/mars-rover-3d" target="_blank" rel="noopener" data-preview="assets/img/rover.svg">
+          <span class="project-row__no">03</span>
+          <div class="project-row__title"><h3>Mars<br>Rover 3D</h3><img class="project-row__thumb" src="assets/img/rover.svg" alt="" loading="lazy"></div>
+          <div class="project-row__info"><p data-i18n="project3Body">浏览器里的红色星球：地形、火星车与六十帧的耐心，把探索变成可以驾驶的体验。</p><ul><li>THREE.JS</li><li>WEBGL</li><li>REAL-TIME 3D</li></ul></div>
+          <span class="project-row__arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="principles" aria-labelledby="principlesTitle">
+      <div class="principles__top">
+        <p><span>03</span> / <span data-i18n="principlesLabel">法则</span></p>
+        <p data-i18n="principlesKicker">OPERATING PRINCIPLES</p>
+      </div>
+      <h2 id="principlesTitle" class="reveal"><span data-i18n="principlesLine1">少一点装饰。</span><em data-i18n="principlesLine2">多一点意义。</em></h2>
+      <div class="principles__grid">
+        <article class="reveal"><span>01</span><h3 data-i18n="principle1Title">先让结构成立</h3><p data-i18n="principle1Body">视觉之前是信息。先弄清内容、路径与层级，再决定它应该长什么样。</p></article>
+        <article class="reveal"><span>02</span><h3 data-i18n="principle2Title">只留一个签名</h3><p data-i18n="principle2Body">一个足够强的交互记忆点，胜过十处互相争抢的特效。</p></article>
+        <article class="reveal"><span>03</span><h3 data-i18n="principle3Title">为真实设备设计</h3><p data-i18n="principle3Body">性能、触控、键盘与减少动态效果，不是上线后的补丁，而是设计本身。</p></article>
+      </div>
+    </section>
+
+    <section class="notes section" id="notes" aria-labelledby="notesTitle">
+      <div class="section-head">
+        <p><span>04</span> / <span data-i18n="notesLabel">手记</span></p>
+        <p data-i18n="notesKicker">NOTES FROM THE WORKBENCH</p>
+      </div>
+      <div class="notes__intro reveal">
+        <h2 id="notesTitle" data-i18n="notesTitle">工作台上的碎片。</h2>
+        <p data-i18n="notesLead">关于代码、设计与那些还没成为项目的想法。</p>
+      </div>
+      <div class="notes__list">
+        <a class="note-row reveal" href="mailto:funny8kids@proton.me?subject=About%20motion%20with%20meaning">
+          <span class="note-row__date">NOTE / 001</span>
+          <h3 data-i18n="note1Title">动效必须回答一个问题</h3>
+          <p data-i18n="note1Body">用户该看哪里？什么变了？下一步能做什么？</p>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="note-row reveal" href="mailto:funny8kids@proton.me?subject=About%20creative%20engineering">
+          <span class="note-row__date">NOTE / 002</span>
+          <h3 data-i18n="note2Title">创意工程不是装饰工程</h3>
+          <p data-i18n="note2Body">技术应该扩大表达边界，而不是增加理解成本。</p>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="note-row reveal" href="mailto:funny8kids@proton.me?subject=About%20small%20screens">
+          <span class="note-row__date">NOTE / 003</span>
+          <h3 data-i18n="note3Title">小屏幕需要更大的勇气</h3>
+          <p data-i18n="note3Body">删掉层次，留下节奏；放大触点，而不是放大噪音。</p>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="contact__top">
+        <p><span>05</span> / <span data-i18n="contactLabel">联系</span></p>
+        <p data-i18n="contactKicker">START A CONVERSATION</p>
+      </div>
+      <div class="contact__main">
+        <h2 id="contactTitle" class="reveal"><span data-i18n="contactLine1">有一个</span><em data-i18n="contactLine2">有趣的问题？</em></h2>
+        <div class="contact__side reveal">
+          <p data-i18n="contactBody">项目、合作、开源，或者只是一句“这个怎么做”。写信给我，或者留下一条会保存在本机的信号。</p>
+          <a class="contact__email" href="mailto:funny8kids@proton.me">funny8kids@proton.me ↗</a>
+        </div>
+      </div>
+      <form class="signal-form" id="signalForm" novalidate>
+        <label class="sr-only" for="signalName" data-i18n="nameLabel">你的名字</label>
+        <input id="signalName" name="name" type="text" maxlength="24" autocomplete="name" placeholder="Your name" required>
+        <label class="sr-only" for="signalText" data-i18n="signalLabel">想说的话</label>
+        <input id="signalText" name="signal" type="text" maxlength="72" placeholder="Leave a signal…" required>
+        <button type="submit"><span data-i18n="sendSignal">发送信号</span><b aria-hidden="true">↗</b></button>
+        <p id="signalStatus" role="status" aria-live="polite"></p>
+      </form>
+      <p class="contact__fine" data-i18n="formNote">信号只保存在当前浏览器，不会上传。</p>
+    </section>
+  </main>
+
+  <div class="project-preview" id="projectPreview" aria-hidden="true"><img alt=""></div>
+
+  <footer class="site-footer">
+    <a class="footer__brand" href="#top">DOMINIC JAMIL © <span id="year">2026</span></a>
+    <p data-i18n="footerLine">独立创意开发者 · 常驻开放网页</p>
+    <div class="footer__links">
+      <a href="https://github.com/funny8kids" target="_blank" rel="noopener">GITHUB ↗</a>
+      <a href="mailto:funny8kids@proton.me">EMAIL ↗</a>
+      <a href="#top" data-i18n="backTop">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/js/scene.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

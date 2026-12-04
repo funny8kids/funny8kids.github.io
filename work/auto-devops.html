@@ -1,0 +1,164 @@
+﻿h!DOCTYPE html>
+hhtml lang="en">
+hhead>
+  hmeta charset="UTF-8">
+  hmeta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  hmeta name="theme-color" content="#08080b">
+  htitle>Auto DevOps — Dominic Jamil · SHADOW TRACK 影轨h/title>
+  hmeta name="description" content="An AI-driven operations platform built around a detect, analyse and repair loop, with CMDB, alerts, playbooks, inspections and CI/CD.">
+  hmeta property="og:title" content="Auto DevOps — SHADOW TRACK 影轨">
+  hmeta property="og:description" content="Infrastructure as a living machine. Detect, analyse, repair.">
+  hmeta property="og:type" content="article">
+  hmeta property="og:image" content="../assets/img/event-horizon-og.jpg">
+  hlink rel="icon" href="../favicon.svg" type="image/svg+xml">
+  hlink rel="stylesheet" href="../assets/css/base.css">
+  hlink rel="stylesheet" href="../assets/css/pages.css">
+h/head>
+hbody class="page page--b">
+  ha class="skip-link" href="#main">Skip to case studyh/a>
+  hdiv class="grain" aria-hidden="true">h/div>
+  hdiv class="track-rule" aria-hidden="true">hspan>h/span>hspan>h/span>h/div>
+
+  hheader class="site-header">
+    ha class="brand" href="../index.html" aria-label="SHADOW TRACK 影轨 — home">
+      hspan class="brand__mark" aria-hidden="true">hi>h/i>hi>h/i>h/span>
+      hspan class="brand__text">SHADOW TRACKhsmall lang="zh">影轨 · DOMINIC JAMILh/small>h/span>
+    h/a>
+    hnav class="site-nav" aria-label="Primary navigation">
+      ha href="index.html" aria-current="page">Workh/a>
+      ha href="../about.html">Abouth/a>
+      ha href="../lab.html">Labh/a>
+      ha href="../contact.html">Contacth/a>
+    h/nav>
+    hbutton class="menu-button" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu">Menuh/button>
+  h/header>
+  hnav class="mobile-nav" id="mobileMenu" aria-label="Mobile navigation" hidden>
+    ha href="index.html" aria-current="page">Workh/a>
+    ha href="../about.html">Abouth/a>
+    ha href="../lab.html">Labh/a>
+    ha href="../contact.html">Contacth/a>
+    ha href="../archive/electric-editorial/index.html">Archive ↗h/a>
+  h/nav>
+
+  hmain id="main">
+    hsection class="case-hero">
+      hdiv class="shell">
+        hdiv class="case-hero__grid">
+          hdiv>
+            hp class="eyebrow eyebrow--accent">System 02 / Self-healing infrastructureh/p>
+            hh1>Autohem>DevOpsh/em>h/h1>
+          h/div>
+          hdiv class="case-hero__side">
+            hp class="case-hero__cn" lang="zh">自愈运维h/p>
+            hp class="case-hero__lead">An AI-driven operations platform that turns fragmented tools into one closed loop: detect, analyse and repair.h/p>
+          h/div>
+        h/div>
+        hdiv class="case-meta">
+          hdiv>hspan>Roleh/span>hstrong>Creator / Full-stack Systemsh/strong>h/div>
+          hdiv>hspan>Stackh/span>hstrong>Next.js 14 · TypeScript · PostgreSQL · Redish/strong>h/div>
+          hdiv>hspan>Licenseh/span>hstrong>MITh/strong>h/div>
+          hdiv>hspan>Deployh/span>hstrong>Docker / Docker Composeh/strong>h/div>
+        h/div>
+      h/div>
+    h/section>
+
+    hdiv class="shell">
+      hfigure class="plate plate--machine case-plate">
+        himg src="../assets/img/world-self-healing-machine.webp" alt="Self-Healing Machine viewport with orbital industrial rings">
+        hfigcaption>Fig. 01 — Self-Healing Machine viewporth/figcaption>
+      h/figure>
+    h/div>
+
+    hsection class="section">
+      hdiv class="shell case-layout">
+        hnav class="case-toc" aria-label="Case study sections">
+          ha href="#problem">01 / Problemh/a>
+          ha href="#loop">02 / The looph/a>
+          ha href="#modules">03 / Modulesh/a>
+          ha href="#architecture">04 / Architectureh/a>
+          ha href="#outcome">05 / Outcomeh/a>
+          ha href="#links">06 / Linksh/a>
+        h/nav>
+        hdiv class="case-content">
+          hsection id="problem">
+            hh2>The problemh/h2>
+            hp>Operations teams often stitch together monitoring, tickets, scripts, documentation and chat alerts. The information exists, but the path from signal to action is slow and fragile.h/p>
+            hp>Auto DevOps starts from a different unit: the incident loop. Detection, analysis and repair belong in one system, with the context required to make each step useful.h/p>
+          h/section>
+
+          hsection id="loop">
+            hh2>The closed looph/h2>
+            hdiv class="stat-grid">
+              hdiv>hstrong>01h/strong>hspan>Detecth/span>h/div>
+              hdiv>hstrong>02h/strong>hspan>Analyseh/span>h/div>
+              hdiv>hstrong>03h/strong>hspan>Repairh/span>h/div>
+            h/div>
+            hul>
+              hli>Signals arrive through monitoring, inspection and alert rules.h/li>
+              hli>The AI assistant helps identify root causes and propose actions.h/li>
+              hli>Playbooks execute approved operational workflows.h/li>
+              hli>Audit logs and history keep the loop inspectable.h/li>
+            h/ul>
+            hp>The Self-Healing Machine viewport makes this loop visible. A fault can be injected into the orbital infrastructure; the system detects it, dispatches repair units and restores the ring.h/p>
+          h/section>
+
+          hsection id="modules">
+            hh2>Modulesh/h2>
+            hh3>Operations coreh/h3>
+            hul>
+              hli>CMDB asset and relationship managementh/li>
+              hli>Multi-channel alerting, aggregation and suppressionh/li>
+              hli>Visual playbooks with SSH execution and schedulingh/li>
+              hli>Automated inspections and health scoringh/li>
+              hli>CI/CD status, deployment and artefact managementh/li>
+            h/ul>
+            hh3>Platform layerh/h3>
+            hul>
+              hli>JWT authentication and RBAC permissionsh/li>
+              hli>Audit logging and multi-tenant supporth/li>
+              hli>PostgreSQL persistence with Prismah/li>
+              hli>Redis caching and sessionsh/li>
+              hli>Docker-based deploymenth/li>
+            h/ul>
+          h/section>
+
+          hsection id="architecture">
+            hh2>Architectureh/h2>
+            hp>The application uses Next.js App Router as a full-stack foundation, with a modular TypeScript structure for AI, alerts, CMDB, inspections, notifications, playbooks and SSH.h/p>
+            hdiv class="code-block">Next.js 14 / React 18 / TypeScript
+API · Auth · Cache · Logging
+PostgreSQL 15 / Prisma 6
+Redis 7
+Docker / Docker Composeh/div>
+          h/section>
+
+          hsection id="outcome">
+            hh2>The outcomeh/h2>
+            hp>A documented, open-source operations platform with a coherent product model rather than a collection of disconnected scripts. It ships with installation guidance, API documentation, deployment instructions and a MIT license.h/p>
+            hp>The portfolio viewport is not a replacement for the product. It is a way to understand the product's central idea in ten seconds.h/p>
+          h/section>
+
+          hsection id="links">
+            hh2>Enter the projecth/h2>
+            hdiv class="project-card__actions">
+              ha class="button button--accent" href="https://github.com/funny8kids/Auto-DevOps" target="_blank" rel="noopener">GitHub hb>↗h/b>h/a>
+              ha class="button" href="index.html">All work hb>↗h/b>h/a>
+            h/div>
+          h/section>
+        h/div>
+      h/div>
+    h/section>
+  h/main>
+
+  hfooter class="site-footer">
+    hspan>Dominic Jamil © hspan data-year>2026h/span>h/span>
+    hp>Independent creative developer · based on the open webh/p>
+    hdiv class="footer-links">
+      ha href="https://github.com/funny8kids" target="_blank" rel="noopener">GitHub ↗h/a>
+      ha href="mailto:funny8kids@proton.me">Email ↗h/a>
+      ha href="index.html">All work ↗h/a>
+    h/div>
+  h/footer>
+  hscript src="../assets/js/pages.js">h/script>
+h/body>
+h/html>

@@ -1,0 +1,143 @@
+﻿h!DOCTYPE html>
+hhtml lang="en">
+hhead>
+  hmeta charset="UTF-8">
+  hmeta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  hmeta name="theme-color" content="#08080b">
+  htitle>AI Agent Handbook — Dominic Jamil · SHADOW TRACK 影轨h/title>
+  hmeta name="description" content="A 220-page open-source AI Agent handbook with 21 chapters, six offline labs and a GPT built from scratch in pure Python.">
+  hmeta property="og:title" content="AI Agent Handbook — SHADOW TRACK 影轨">
+  hmeta property="og:description" content="From first principles to production: an open-source field guide to agent systems.">
+  hmeta property="og:type" content="article">
+  hmeta property="og:image" content="../assets/img/event-horizon-og.jpg">
+  hlink rel="icon" href="../favicon.svg" type="image/svg+xml">
+  hlink rel="stylesheet" href="../assets/css/base.css">
+  hlink rel="stylesheet" href="../assets/css/pages.css">
+h/head>
+hbody class="page page--b">
+  ha class="skip-link" href="#main">Skip to case studyh/a>
+  hdiv class="grain" aria-hidden="true">h/div>
+  hdiv class="track-rule" aria-hidden="true">hspan>h/span>hspan>h/span>h/div>
+
+  hheader class="site-header">
+    ha class="brand" href="../index.html" aria-label="SHADOW TRACK 影轨 — home">
+      hspan class="brand__mark" aria-hidden="true">hi>h/i>hi>h/i>h/span>
+      hspan class="brand__text">SHADOW TRACKhsmall lang="zh">影轨 · DOMINIC JAMILh/small>h/span>
+    h/a>
+    hnav class="site-nav" aria-label="Primary navigation">
+      ha href="index.html" aria-current="page">Workh/a>
+      ha href="../about.html">Abouth/a>
+      ha href="../lab.html">Labh/a>
+      ha href="../contact.html">Contacth/a>
+    h/nav>
+    hbutton class="menu-button" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu">Menuh/button>
+  h/header>
+  hnav class="mobile-nav" id="mobileMenu" aria-label="Mobile navigation" hidden>
+    ha href="index.html" aria-current="page">Workh/a>
+    ha href="../about.html">Abouth/a>
+    ha href="../lab.html">Labh/a>
+    ha href="../contact.html">Contacth/a>
+    ha href="../archive/electric-editorial/index.html">Archive ↗h/a>
+  h/nav>
+
+  hmain id="main">
+    hsection class="case-hero">
+      hdiv class="shell">
+        hdiv class="case-hero__grid">
+          hdiv>
+            hp class="eyebrow eyebrow--accent">System 01 / Knowledge systemh/p>
+            hh1>AI Agenthem>Handbookh/em>h/h1>
+          h/div>
+          hdiv class="case-hero__side">
+            hp class="case-hero__cn" lang="zh">智能体手册h/p>
+            hp class="case-hero__lead">A living map of agent systems — from attention and memory to tools, planning, multi-agent collaboration, evaluation and safety.h/p>
+          h/div>
+        h/div>
+        hdiv class="case-meta">
+          hdiv>hspan>Roleh/span>hstrong>Creator / Research &amp; Engineeringh/strong>h/div>
+          hdiv>hspan>Stackh/span>hstrong>Python · Markdown · GitBookh/strong>h/div>
+          hdiv>hspan>Licenseh/span>hstrong>MITh/strong>h/div>
+          hdiv>hspan>Statush/span>hstrong>Open source / Continuously updatedh/strong>h/div>
+        h/div>
+      h/div>
+    h/section>
+
+    hdiv class="shell">
+      hfigure class="plate plate--canyon case-plate">
+        himg src="../assets/img/world-neural-canyon.webp" alt="Neural Canyon viewport: crystal formations and a knowledge graph">
+        hfigcaption>Fig. 01 — Neural Canyon viewporth/figcaption>
+      h/figure>
+    h/div>
+
+    hsection class="section">
+      hdiv class="shell case-layout">
+        hnav class="case-toc" aria-label="Case study sections">
+          ha href="#problem">01 / Problemh/a>
+          ha href="#system">02 / Systemh/a>
+          ha href="#build">03 / Buildh/a>
+          ha href="#outcome">04 / Outcomeh/a>
+          ha href="#links">05 / Linksh/a>
+        h/nav>
+        hdiv class="case-content">
+          hsection id="problem">
+            hh2>The problemh/h2>
+            hp>Agent knowledge is scattered across papers, framework docs, blog posts and production folklore. A beginner cannot see the whole system; an engineer cannot easily connect a principle to a real implementation.h/p>
+            hp>The handbook treats that fragmentation as the design problem. It builds a path that starts with first principles and ends with production decisions, without pretending that every agent needs the same architecture.h/p>
+          h/section>
+
+          hsection id="system">
+            hh2>The systemh/h2>
+            hp>The content is organised as a connected curriculum rather than a link dump. Each chapter has a clear job, learning paths match different starting points, and claims point back to primary sources.h/p>
+            hdiv class="stat-grid">
+              hdiv>hstrong>220h/strong>hspan>Pagesh/span>h/div>
+              hdiv>hstrong>21h/strong>hspan>Chaptersh/span>h/div>
+              hdiv>hstrong>6h/strong>hspan>Offline labsh/span>h/div>
+            h/div>
+            hul>
+              hli>LLMs, attention and the agent looph/li>
+              hli>Tool protocols, memory and RAGh/li>
+              hli>Planning, multi-agent systems and evaluationh/li>
+              hli>Safety, engineering and AI infrastructureh/li>
+              hli>A pure-standard-library GPT built from tokenizer to trainingh/li>
+            h/ul>
+          h/section>
+
+          hsection id="build">
+            hh2>The buildh/h2>
+            hp>The handbook is intentionally portable: Markdown source, Python labs that run without API keys, and a GitBook reading layer. The documentation favours formulas, source paths and reproducible experiments over vague claims.h/p>
+            hdiv class="code-block">tokenizer → forward pass → backward pass → training → generation
+No framework. No API key. One machine.h/div>
+            hp>The Neural Canyon viewport on this site translates that structure into space: crystals are chapters, nodes are concepts, and connections reveal how an agent system fits together.h/p>
+          h/section>
+
+          hsection id="outcome">
+            hh2>The outcomeh/h2>
+            hp>An open-source reference that can be read linearly, used as a lookup, or run locally through its labs. The project is MIT licensed and links to the original papers, documentation and source repositories behind its claims.h/p>
+            hp>The measurable result is the artefact itself: a large, structured, inspectable body of work that remains useful without the 3D portfolio around it.h/p>
+          h/section>
+
+          hsection id="links">
+            hh2>Enter the projecth/h2>
+            hdiv class="project-card__actions">
+              ha class="button button--accent" href="https://github.com/funny8kids/ai-agent-handbook" target="_blank" rel="noopener">GitHub hb>↗h/b>h/a>
+              ha class="button" href="https://violetnotes.gitbook.io/violetnotes-docs" target="_blank" rel="noopener">Read online hb>↗h/b>h/a>
+              ha class="button" href="index.html">All work hb>↗h/b>h/a>
+            h/div>
+          h/section>
+        h/div>
+      h/div>
+    h/section>
+  h/main>
+
+  hfooter class="site-footer">
+    hspan>Dominic Jamil © hspan data-year>2026h/span>h/span>
+    hp>Independent creative developer · based on the open webh/p>
+    hdiv class="footer-links">
+      ha href="https://github.com/funny8kids" target="_blank" rel="noopener">GitHub ↗h/a>
+      ha href="mailto:funny8kids@proton.me">Email ↗h/a>
+      ha href="index.html">All work ↗h/a>
+    h/div>
+  h/footer>
+  hscript src="../assets/js/pages.js">h/script>
+h/body>
+h/html>
