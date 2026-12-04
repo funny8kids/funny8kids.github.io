@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Shadow Track">
-  <rect width="64" height="64" fill="#08080b"/>
-  <path d="M6 32h52" stroke="#ffb65c" stroke-width="3" stroke-linecap="round"/>
-  <path d="M10 22c14 6 30 6 44 0" fill="none" stroke="#4fd8ff" stroke-width="2.4" stroke-linecap="round" opacity=".92"/>
-  <path d="M10 42c14-6 30-6 44 0" fill="none" stroke="#4fd8ff" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
-  <circle cx="32" cy="32" r="4.5" fill="#8a6bff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="器物志">
+  <rect width="64" height="64" rx="10" fill="#f2ede4"/>
+  <g fill="none" stroke="#1a1815" stroke-width="2.6" stroke-linecap="round">
+    <rect x="9" y="16" width="46" height="32"/>
+    <path d="M9 32h46M32 16v32" stroke-width="2"/>
+    <path d="M16 24h8M40 24h8M16 40h8M40 40h8"/>
+  </g>
 </svg>

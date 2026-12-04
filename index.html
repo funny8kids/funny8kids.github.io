@@ -1,345 +1,363 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#08080b">
-  <title>SHADOW TRACK 影轨 — Dominic Jamil</title>
-  <meta name="description" content="Two tracks run through this work: the human track and the shadow track. An atlas of AI agent tooling, infrastructure and real-time 3D by Dominic Jamil.">
+  <meta name="theme-color" content="#f2ede4">
+  <title>器物志 · CABINET OF MADE THINGS — Dominic Jamil</title>
+  <meta name="description" content="一个独立开发者的私人博物馆：抽屉柜里两件藏品——ShadowSurf 影子浏览器与 220 页的 AI Agent 手册。收而不列。">
   <meta name="author" content="Dominic Jamil">
-  <meta property="og:title" content="SHADOW TRACK 影轨 — Dominic Jamil">
-  <meta property="og:description" content="You drive. Something else finishes the work. An atlas of agent systems, infrastructure and real-time 3D.">
+  <meta property="og:title" content="器物志 · CABINET OF MADE THINGS">
+  <meta property="og:description" content="收而不列。Collected, not listed. 两件藏品：ShadowSurf 与 AI Agent 手册。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/shadow-track-og.webp">
+  <meta property="og:image" content="assets/img/og-cabinet.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/ClashDisplay-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/shadow.css">
+  <link rel="preload" href="assets/fonts/Newsreader-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/zcool-xiaowei.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/cabinet.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
 </head>
 <body>
-  <a class="skip-link" href="#premise">Skip to the work</a>
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="veil" aria-hidden="true">
+    <svg class="veil__glyph" viewBox="0 0 32 32" focusable="false">
+      <rect x="3.5" y="7.5" width="25" height="17" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M3.5 16h25M16 7.5v17" stroke="currentColor" stroke-width=".9"/>
+      <path d="M8 12h4M20 12h4M8 20h4M20 20h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <span class="veil__word">器物志</span>
+  </div>
   <div class="grain" aria-hidden="true"></div>
 
-  <!-- the two tracks, rendered live -->
-  <canvas id="tracks" aria-hidden="true"></canvas>
-
   <header class="masthead">
-    <a class="masthead__mark" href="#top" aria-label="Shadow Track, home">
-      <svg class="masthead__glyph" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
-        <path d="M2 17h30" stroke="currentColor" stroke-width="1.4"/>
-        <path d="M6 11c8 4 14 4 22 0" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".85"/>
-        <path d="M6 23c8-4 14-4 22 0" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+    <a class="masthead__mark" href="index.html" aria-label="器物志，回到展厅">
+      <svg class="masthead__glyph" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect x="3.5" y="7.5" width="25" height="17" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M3.5 16h25M16 7.5v17" stroke="currentColor" stroke-width="1"/>
+        <path d="M8 12h4M20 12h4M8 20h4M20 20h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
       </svg>
       <span class="masthead__word">
-        <b>SHADOW TRACK</b>
-        <small>影轨 · DOMINIC JAMIL</small>
+        <b>器物志</b>
+        <small>CABINET OF MADE THINGS</small>
       </span>
     </a>
 
-    <nav class="masthead__nav" aria-label="Primary">
-      <a href="#flagship">Flagship</a>
-      <a href="#atlas">Atlas</a>
-      <a href="#systems">Systems</a>
-      <a href="lab.html">Lab</a>
-      <a href="contact.html">Contact</a>
+    <nav class="masthead__nav" aria-label="主导航">
+      <a href="index.html" aria-current="page">展厅</a>
+      <a href="about.html">馆长室</a>
+      <a href="lab.html">修复室</a>
+      <a href="contact.html">留言簿</a>
     </nav>
 
-    <div class="masthead__tools">
-      <p class="masthead__track" aria-hidden="true">
-        <span class="dot dot--a"></span>TRACK A / HUMAN
-        <span class="dot dot--b"></span>TRACK B / AGENT
-      </p>
-      <button class="chip" id="indexOpen" type="button" aria-expanded="false" aria-controls="sheetIndex">Index</button>
-    </div>
+    <button class="chip" type="button" data-sound aria-pressed="false">
+      <span class="chip__dot" aria-hidden="true"></span>
+      <span class="chip__label">声音 · 关</span>
+    </button>
   </header>
 
-  <main id="top">
+  <main id="main">
 
-    <!-- ==================== HERO ==================== -->
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero__inner">
-        <p class="eyebrow eyebrow--a">Creative developer · AI systems · 2026</p>
-        <h1 class="hero__title" id="heroTitle">
-          <span class="hero__cn" lang="zh">影轨</span>
-          SHADOW<br>TRACK
-        </h1>
-        <p class="hero__lead">
-          <span class="hero__lead-cn" lang="zh">你照常操作,影子在另一条轨道上把活干完。</span>
-          <span class="hero__lead-en">You drive. Something else finishes the work.</span>
-        </p>
-        <p class="hero__cta">
-          <a class="button button--b" href="#atlas">Enter the atlas <b>↓</b></a>
-          <a class="button" href="https://github.com/funny8kids" target="_blank" rel="noopener">GitHub <b>↗</b></a>
-        </p>
-      </div>
-
-      <ol class="hero__stats" id="heroStats" aria-label="Repository statistics"></ol>
-
-      <p class="hero__cue" aria-hidden="true"><span>Scroll</span></p>
-    </section>
-
-    <!-- ==================== PREMISE ==================== -->
-    <section class="premise" id="premise" aria-labelledby="premiseTitle">
-      <div class="premise__grid">
-        <div class="premise__copy">
-          <p class="eyebrow">01 / Premise</p>
-          <h2 id="premiseTitle">Every tool here<br>has <em>two tracks.</em></h2>
-          <p class="lede">
-            The warm line is yours: the cursor, the keystroke, the decision.
-            The cold line is the agent's — the one that drafts the reply, closes the
-            incident, files the issue, keeps the browser working while you read.
+    <!-- ================= 展厅 · the hall ================= -->
+    <section class="hall" aria-labelledby="hallTitle">
+      <div class="wrap hall__wall">
+        <div class="wall__title">
+          <p class="eyebrow">独立开发者的私人博物馆 · A private museum of one person's work</p>
+          <h1 class="wall__cn" id="hallTitle">器物志</h1>
+          <p class="wall__en">Cabinet of Made Things</p>
+        </div>
+        <div class="wall__aside">
+          <p class="wall__lede">
+            收而不列。这里不放作品清单，只放两件值得反复打开的东西。
+            <span class="en">Collected, not listed. Two things worth opening again and again.</span>
           </p>
-          <p>
-            That is not a metaphor. It is the actual shape of the work:
-            <b>ShadowSurf</b> puts a second agent in the same browser session;
-            <b>Auto DevOps</b> closes the incident loop while you watch the audit trail;
-            the <b>AI Agent Handbook</b> documents the whole dual-track discipline in
-            220 pages. The rest of this page is the atlas of everything built that way.
+          <p class="wall__keys">No. 01 ShadowSurf · No. 02 AI Agent Handbook</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="stage">
+          <canvas id="cabinet" class="stage__canvas" role="img"
+            aria-label="一只橡木抽屉柜，两只抽屉并排：01 号是 ShadowSurf 影子浏览器，02 号是 AI Agent 手册。拉开抽屉可以看到里面的展品图版。"></canvas>
+
+          <div class="cabinet-fallback">
+            <a href="work/shadowsurf.html" data-drawer="0">
+              <b>No. 01</b>
+              <span>ShadowSurf</span>
+              <i>影子浏览器 · 进入展柜 →</i>
+            </a>
+            <a href="work/handbook.html" data-drawer="1">
+              <b>No. 02</b>
+              <span>AI Agent Handbook</span>
+              <i>AI Agent 手册 · 进入展柜 →</i>
+            </a>
+          </div>
+
+          <div class="stage__bar">
+            <p class="stage__hint">拖动抽屉，或点右边的按钮；触屏轻点即可。</p>
+            <button class="pull" type="button" data-pull="0" aria-expanded="false"><b>01</b><span>拉开</span></button>
+            <a class="enter" href="work/shadowsurf.html">进入 01 展柜 →</a>
+            <button class="pull" type="button" data-pull="1" aria-expanded="false"><b>02</b><span>拉开</span></button>
+            <a class="enter" href="work/handbook.html">进入 02 展柜 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 馆藏目录 ================= -->
+    <section class="section" id="catalogue" aria-labelledby="catTitle">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow"><b>01</b> / 馆藏目录 · The catalogue</p>
+            <h2 class="h2" id="catTitle">两只抽屉，<em>two drawers.</em></h2>
+          </div>
+          <p class="lede">柜子里只有两件：一台还在维护的机器，一本写了 220 页的书。</p>
+        </div>
+
+        <div class="catalog">
+          <article class="entry reveal">
+            <a class="entry__plate" href="work/shadowsurf.html" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/shadowsurf/console-dark.webp" alt="" loading="lazy">
+            </a>
+            <p class="entry__no">No. 01 · 机器 MACHINE</p>
+            <h3 class="entry__name">ShadowSurf</h3>
+            <p class="entry__cn">影子浏览器</p>
+            <p class="entry__line">你照常冲浪，影子在另一个 Space 里把活干完。AI 原生浏览器，人机双轨的 Agent 工作台。</p>
+            <dl class="entry__facts">
+              <dt>语言</dt><dd>TypeScript</dd>
+              <dt>运行时</dt><dd>Electron 45 · React 19</dd>
+              <dt>测试</dt><dd>328 通过</dd>
+              <dt>平台</dt><dd>Windows x64 · 安装包 / 便携版</dd>
+              <dt>许可</dt><dd>MIT</dd>
+              <dt>体积</dt><dd>10,024 KB</dd>
+              <dt>创建</dt><dd>2026-10-31</dd>
+              <dt>最近整理</dt><dd>2026-11-22</dd>
+            </dl>
+            <p class="entry__links">
+              <a class="link" href="work/shadowsurf.html">进入展柜 →</a>
+              <a class="link" href="https://github.com/funny8kids/ShadowSurf" target="_blank" rel="noopener">仓库 ↗</a>
+            </p>
+          </article>
+
+          <article class="entry reveal">
+            <a class="entry__plate" href="work/handbook.html" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/handbook/02-agent-loop.svg" alt="" loading="lazy">
+            </a>
+            <p class="entry__no">No. 02 · 书 BOOK</p>
+            <h3 class="entry__name">AI Agent Handbook</h3>
+            <p class="entry__cn">AI Agent 手册</p>
+            <p class="entry__line">220 页、21 章，把话说实：原理给公式，结论给出处，案例给真实源码路径。</p>
+            <dl class="entry__facts">
+              <dt>语言</dt><dd>Python · Markdown</dd>
+              <dt>篇幅</dt><dd>220 页 · 21 章</dd>
+              <dt>离线实验</dt><dd>6 个 · 纯标准库 · 零 API Key</dd>
+              <dt>图</dt><dd>281 张</dd>
+              <dt>含公式页</dt><dd>128 页</dd>
+              <dt>索引项目</dt><dd>323 个</dd>
+              <dt>许可</dt><dd>MIT</dd>
+              <dt>创建</dt><dd>2026-09-10</dd>
+              <dt>最近整理</dt><dd>2026-09-30</dd>
+            </dl>
+            <p class="entry__links">
+              <a class="link" href="work/handbook.html">进入展柜 →</a>
+              <a class="link" href="https://github.com/funny8kids/ai-agent-handbook" target="_blank" rel="noopener">仓库 ↗</a>
+              <a class="link" href="https://violetnotes.gitbook.io/violetnotes-docs" target="_blank" rel="noopener">在线阅读 ↗</a>
+            </p>
+          </article>
+        </div>
+
+        <p class="mono" style="margin-top:2.5rem">数据读取于 2026-12-05</p>
+      </div>
+    </section>
+
+    <!-- ================= 导览图 ================= -->
+    <section class="section" id="plan" aria-labelledby="planTitle">
+      <div class="wrap plan">
+        <div class="reveal">
+          <p class="eyebrow"><b>02</b> / 导览图 · Floor plan</p>
+          <h2 class="h2" id="planTitle" style="margin-bottom:1.5rem">馆内五个房间，<em>five rooms.</em></h2>
+          <div class="plan__stage" data-plan>
+          <svg class="plan__svg" viewBox="0 0 640 420" role="group" aria-label="馆内平面图">
+            <g fill="none" stroke="var(--ink-2)" stroke-width="1.2">
+              <rect x="16" y="24" width="608" height="372"/>
+              <path d="M300 24v372M300 148h324M300 272h324M462 272v124"/>
+            </g>
+            <g stroke="var(--paper)" stroke-width="7">
+              <path d="M300 96v34M300 200v26M300 316v30M180 396v8M392 396v8M462 316v30"/>
+            </g>
+
+            <g fill="none" stroke="var(--cinnabar)" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round" opacity=".8">
+              <path d="M184 392V300H270V113H330"/>
+              <path d="M270 113V226H330"/>
+              <path d="M270 226V344H380"/>
+              <path d="M380 344H520"/>
+            </g>
+            <g fill="var(--cinnabar)">
+              <circle cx="330" cy="113" r="3"/>
+              <circle cx="330" cy="226" r="3"/>
+              <circle cx="380" cy="344" r="3"/>
+              <circle cx="520" cy="344" r="3"/>
+            </g>
+
+            <a href="#hallTitle" aria-label="展厅，你在这里">
+              <rect class="plan__room" x="17" y="25" width="282" height="370"/>
+              <text class="plan__label" x="44" y="66">展厅</text>
+              <text class="plan__sub" x="44" y="86">HALL · YOU ARE HERE</text>
+              <circle class="plan__here" cx="158" cy="210" r="6"/>
+              <text class="plan__sub" x="172" y="214">在此</text>
+              <g fill="none" stroke="var(--ink-2)" stroke-width="1">
+                <rect x="60" y="238" width="92" height="52"/>
+                <rect x="164" y="238" width="92" height="52"/>
+                <path d="M60 250h92M164 250h92"/>
+              </g>
+              <text class="plan__sub" x="60" y="310">01 · 02 抽屉柜</text>
+            </a>
+
+            <a href="#reading" aria-label="阅览室">
+              <rect class="plan__room" x="301" y="25" width="322" height="122"/>
+              <text class="plan__label" x="326" y="66">阅览室</text>
+              <text class="plan__sub" x="326" y="86">READING ROOM</text>
+            </a>
+
+            <a href="about.html" aria-label="馆长室">
+              <rect class="plan__room" x="301" y="149" width="322" height="122"/>
+              <text class="plan__label" x="326" y="190">馆长室</text>
+              <text class="plan__sub" x="326" y="210">CURATOR'S OFFICE</text>
+            </a>
+
+            <a href="lab.html" aria-label="修复室">
+              <rect class="plan__room" x="301" y="273" width="160" height="122"/>
+              <text class="plan__label" x="322" y="314">修复室</text>
+              <text class="plan__sub" x="322" y="334">LAB</text>
+            </a>
+
+            <a href="contact.html" aria-label="留言簿">
+              <rect class="plan__room" x="463" y="273" width="160" height="122"/>
+              <text class="plan__label" x="484" y="314">留言簿</text>
+              <text class="plan__sub" x="484" y="334">GUESTBOOK</text>
+            </a>
+
+            <g fill="none" stroke="var(--ink-3)" stroke-width="1">
+              <path d="M24 404h56M24 400v8M80 400v8"/>
+              <path d="M592 60v26M586 66l6-6 6 6"/>
+            </g>
+            <text class="plan__sub" x="24" y="416">0 — 1 m</text>
+            <text class="plan__sub" x="604" y="416" text-anchor="end">虚线 · 参观路线</text>
+            <text class="plan__sub" x="604" y="66">N</text>
+          </svg>
+          </div>
+        </div>
+
+        <ul class="plan__legend reveal">
+          <li><b>展厅</b><span>你在这里。抽屉柜、馆藏目录、导览图。</span></li>
+          <li><b>阅览室</b><span>三本纸上藏品，其中一本也在抽屉里。</span></li>
+          <li><b>馆长室</b><span>他是谁，以及他怎么做事。</span></li>
+          <li><b>修复室</b><span>这些东西是怎么做出来的：实验、工具链、管线。</span></li>
+          <li><b>留言簿</b><span>邮箱、GitHub，和一本只存在你浏览器里的留言簿。</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= 阅览室 ================= -->
+    <section class="section" id="reading" aria-labelledby="readTitle">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow"><b>03</b> / 阅览室 · Reading room</p>
+            <h2 class="h2" id="readTitle">纸上藏品，<em>on paper.</em></h2>
+          </div>
+          <p class="lede">三本写下来的东西。</p>
+        </div>
+
+        <div class="books">
+          <article class="book reveal" data-tilt="5">
+            <p class="book__no">R-01</p>
+            <h3 class="book__name">AI Agent Handbook</h3>
+            <p class="book__cn">AI Agent 手册</p>
+            <p class="book__line">从原理到生产：LLM 与注意力、Agent 循环、工具协议、记忆与 RAG、规划、多智能体、评估与安全、工程化、AI 基础设施、具身智能、2026 前沿。</p>
+            <p class="book__facts">
+              <span class="tag">220 页</span><span class="tag">21 章</span><span class="tag">6 个离线实验</span><span class="tag">MIT</span>
+            </p>
+            <p class="book__note">同时在 02 号抽屉陈列 · <a class="link" href="work/handbook.html">进入展柜 →</a></p>
+          </article>
+
+          <article class="book reveal" data-tilt="5">
+            <p class="book__no">R-02</p>
+            <h3 class="book__name">FDE Playbook</h3>
+            <p class="book__cn">FDE 全栈手册</p>
+            <p class="book__line">一本写给「要对结果负责的技术人」的书：给定客户的内网、预算、工期和合规约束，怎么把一个大模型项目做成、验收掉。</p>
+            <p class="book__facts">
+              <span class="tag">44 章</span><span class="tag">14.3 万字</span><span class="tag">38 张手绘图</span><span class="tag">120+ 题</span><span class="tag">CC BY-NC-SA 4.0</span>
+            </p>
+            <p class="book__note">技术选型从来不是「哪个更强」，而是「在什么约束下够用且能验收」。 · <a class="link" href="https://github.com/funny8kids/fde-playbook" target="_blank" rel="noopener">仓库 ↗</a></p>
+          </article>
+
+          <article class="book reveal" data-tilt="5">
+            <p class="book__no">R-03</p>
+            <h3 class="book__name">AI Native Software Engineering</h3>
+            <p class="book__cn">AI 原生软件工程</p>
+            <p class="book__line">当 AI 自己兜不住的时候，组织如何接管。不是 AI 的能力清单，是组织的接管清单。</p>
+            <p class="book__facts">
+              <span class="tag">契约先行</span><span class="tag">人在回路</span><span class="tag">留缝留痕</span><span class="tag">MIT</span>
+            </p>
+            <p class="book__note">四个案例：300 人电商平台、2300 人交易所等。 · <a class="link" href="https://github.com/funny8kids/AI_Native_Software_Engineering" target="_blank" rel="noopener">仓库 ↗</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 馆长寄语 ================= -->
+    <section class="section" id="note" aria-labelledby="noteTitle">
+      <div class="wrap note">
+        <div class="reveal">
+          <p class="eyebrow"><b>04</b> / 馆长寄语 · Curator's note</p>
+          <h2 class="h2" id="noteTitle">为什么是柜子，<br><em>why a cabinet.</em></h2>
+        </div>
+        <div class="note__body reveal">
+          <p>作品列表会让人以为，数量就是成绩。</p>
+          <p>这个柜子只收两件，是因为它们都能被打开：一台机器可以装起来跑，一本书可以翻开读。其余的仓库仍然公开、仍然在变，只是它们不需要一个展位。</p>
+          <p>如果你要找一个能一起做事的人，这里有他的两件东西、他的工作方式，和一个能直接找到他的地方。</p>
+          <p class="note__sign">—— Dominic Jamil，馆长 · <a class="link" href="about.html">馆长室 →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 留言簿入口 ================= -->
+    <section class="section" id="visit" aria-labelledby="visitTitle">
+      <div class="wrap note">
+        <div class="reveal">
+          <p class="eyebrow"><b>05</b> / 留言簿 · Guestbook</p>
+          <h2 class="h2" id="visitTitle">看完展，<br><em>sign the book.</em></h2>
+        </div>
+        <div class="note__body reveal">
+          <p>看完展，签个名再走。</p>
+          <p class="note__sign">
+            <a class="link" href="contact.html">翻开留言簿 →</a> ·
+            <a class="link" href="mailto:funny8kids@proton.me">funny8kids@proton.me</a> ·
+            <a class="link" href="https://github.com/funny8kids" target="_blank" rel="noopener">GitHub ↗</a>
           </p>
         </div>
-
-        <figure class="premise__figure">
-          <div class="dual" id="dualDemo">
-            <div class="dual__frame">
-              <div class="dual__chrome"><i></i><i></i><i></i><span class="mono">session / shadowsurf</span></div>
-              <div class="dual__page">
-                <div class="dual__row"><span class="mono">TRACK A</span><b class="dual__a">HUMAN</b><i class="dual__bar"><u id="barA"></u></i></div>
-                <div class="dual__row"><span class="mono">TRACK B</span><b class="dual__b">AGENT</b><i class="dual__bar"><u id="barB"></u></i></div>
-                <p class="dual__log" id="dualLog"></p>
-              </div>
-            </div>
-            <figcaption class="mono">Fig. 01 — A shadow agent working the same session, 2.4 s behind</figcaption>
-          </div>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ==================== FLAGSHIP ==================== -->
-    <section class="flagship" id="flagship" aria-labelledby="flagTitle">
-      <div class="flagship__head">
-        <p class="eyebrow eyebrow--b">02 / Flagship</p>
-        <h2 id="flagTitle">ShadowSurf<br><em>影子浏览器</em></h2>
-        <p class="flagship__lead">
-          An AI-native browser. You keep browsing on the human track; a shadow agent
-          works the same session in a parallel space and hands the result back.
-          TypeScript, extension architecture, agent runtime.
-        </p>
-        <p class="flagship__links">
-          <a class="link" href="https://github.com/funny8kids/ShadowSurf" target="_blank" rel="noopener">Repository <b>↗</b></a>
-          <a class="link" href="https://github.com/funny8kids?tab=repositories" target="_blank" rel="noopener">All work <b>↗</b></a>
-        </p>
-      </div>
-
-      <div class="surf" id="surfDemo">
-        <div class="surf__bar">
-          <span class="mono">https://shadow/session/8f21</span>
-          <span class="surf__tracks">
-            <i class="dot dot--a"></i>you
-            <i class="dot dot--b"></i>shadow
-          </span>
-        </div>
-        <div class="surf__viewport" id="surfViewport">
-          <div class="surf__page">
-            <p class="surf__title">Research brief <span class="mono">/ draft</span></p>
-            <p class="surf__line"></p><p class="surf__line"></p><p class="surf__line surf__line--short"></p>
-            <div class="surf__cards">
-              <div class="surf__card" data-target="1"><span class="mono">01</span><b>Open problems</b><i>open-math-agents</i></div>
-              <div class="surf__card" data-target="2"><span class="mono">02</span><b>Agent handbook</b><i>ai-agent-handbook</i></div>
-              <div class="surf__card" data-target="3"><span class="mono">03</span><b>Operations loop</b><i>Auto-DevOps</i></div>
-            </div>
-            <div class="surf__result" id="surfResult"></div>
-          </div>
-          <span class="surf__cursor surf__cursor--a" id="cursorA"><i></i></span>
-          <span class="surf__cursor surf__cursor--b" id="cursorB"><i></i></span>
-        </div>
-        <p class="surf__log mono" id="surfLog"></p>
-      </div>
-    </section>
-
-    <!-- ==================== ATLAS ==================== -->
-    <section class="atlas" id="atlas" aria-labelledby="atlasTitle">
-      <div class="atlas__head">
-        <div>
-          <p class="eyebrow">03 / The atlas</p>
-          <h2 id="atlasTitle">Everything<br><em>on the bench.</em></h2>
-        </div>
-        <p class="atlas__note">
-          Fourteen public repositories, one profile. Each emblem is generated from the
-          repository name, so every project carries a mark that is unique to it and
-          nobody else. Data: the GitHub API, read on the day you see this.
-        </p>
-      </div>
-
-      <div class="atlas__filters" role="group" aria-label="Filter projects by language" id="atlasFilters"></div>
-      <ul class="atlas__grid" id="atlasGrid"></ul>
-      <p class="atlas__foot-note">
-        <span class="mono">Public repositories only · forks marked · stars as read from the API</span>
-        <a class="link" href="https://github.com/funny8kids?tab=repositories" target="_blank" rel="noopener">Browse on GitHub <b>↗</b></a>
-      </p>
-    </section>
-
-    <!-- ==================== OPEN PROBLEMS ==================== -->
-    <section class="problems" id="problems" aria-labelledby="problemsTitle">
-      <div class="problems__copy">
-        <p class="eyebrow eyebrow--b">04 / open-math-agents</p>
-        <h2 id="problemsTitle">A registry of<br><em>open problems.</em></h2>
-        <p>
-          The registry holds mathematical problems that are still open and tracks the
-          ones agent runs have closed. A problem starts as a bright point in a dark
-          field; when an agent run closes it, the point goes quiet and joins the
-          ledger below.
-        </p>
-        <p class="mono problems__legend" id="problemsLegend"></p>
-        <p class="flagship__links">
-          <a class="link" href="https://github.com/funny8kids/open-math-agents" target="_blank" rel="noopener">Repository <b>↗</b></a>
-          <a class="link" href="https://open-math-agents.vercel.app" target="_blank" rel="noopener">Live registry <b>↗</b></a>
-        </p>
-      </div>
-      <div class="problems__field">
-        <canvas id="problemsCanvas" aria-label="A field of open mathematical problems; some are being solved"></canvas>
-        <p class="mono problems__caption" id="problemsCaption">Hover a point to read the problem</p>
-      </div>
-    </section>
-
-    <!-- ==================== SYSTEMS ==================== -->
-    <section class="systems" id="systems" aria-labelledby="systemsTitle">
-      <div class="systems__head">
-        <p class="eyebrow">05 / Case studies</p>
-        <h2 id="systemsTitle">Three systems,<br><em>opened up.</em></h2>
-      </div>
-
-      <ul class="systems__list">
-        <li class="system">
-          <figure class="system__media">
-            <img src="assets/img/plate-neural-canyon.webp" alt="Generative plate for the AI Agent Handbook: a knowledge graph crossed by two luminous tracks" loading="lazy" width="1600" height="1000">
-            <figcaption class="mono">Plate 01 — Neural Canyon, generative study</figcaption>
-          </figure>
-          <div class="system__copy">
-            <p class="system__no mono">01 / Knowledge system</p>
-            <h3>AI Agent Handbook <em>神经峡谷</em></h3>
-            <p>220 pages, 21 chapters, six offline labs and a GPT built from tokenizer to training — a path from first principles to production decisions.</p>
-            <ul class="tags"><li>Python</li><li>Markdown</li><li>GitBook</li><li>MIT</li></ul>
-            <p class="system__links"><a class="link" href="work/ai-agent-handbook.html">Case study <b>↗</b></a><a class="link" href="https://github.com/funny8kids/ai-agent-handbook" target="_blank" rel="noopener">Source <b>↗</b></a></p>
-          </div>
-        </li>
-        <li class="system system--flip">
-          <figure class="system__media">
-            <img src="assets/img/plate-self-healing.webp" alt="Generative plate for Auto DevOps: a closed operations loop with the repair arc closing itself" loading="lazy" width="1600" height="1000">
-            <figcaption class="mono">Plate 02 — Self-Healing Machine, generative study</figcaption>
-          </figure>
-          <div class="system__copy">
-            <p class="system__no mono">02 / Closed-loop operations</p>
-            <h3>Auto DevOps <em>自愈机器</em></h3>
-            <p>Detect, analyse and repair inside one system, with audit logs that keep every step inspectable. Next.js 14, TypeScript, PostgreSQL, Redis, Docker.</p>
-            <ul class="tags"><li>TypeScript</li><li>Next.js 14</li><li>PostgreSQL</li><li>Redis</li></ul>
-            <p class="system__links"><a class="link" href="work/auto-devops.html">Case study <b>↗</b></a><a class="link" href="https://github.com/funny8kids/Auto-DevOps" target="_blank" rel="noopener">Source <b>↗</b></a></p>
-          </div>
-        </li>
-        <li class="system">
-          <figure class="system__media">
-            <img src="assets/img/plate-red-silence.webp" alt="Generative plate for Mars Rover 3D: a low sun over layered dunes with a cold rover track crossing" loading="lazy" width="1600" height="1000">
-            <figcaption class="mono">Plate 03 — Red Starbase, generative study</figcaption>
-          </figure>
-          <div class="system__copy">
-            <p class="system__no mono">03 / Real-time exploration</p>
-            <h3>Mars Rover 3D <em>红色静默</em></h3>
-            <p>Seven zones, thirteen procedural GLB assets, four weather states. Inspect the infrastructure, repair a tank leak, gather six samples and watch the launch.</p>
-            <ul class="tags"><li>Three.js</li><li>WebGL2</li><li>Blender</li><li>WebAudio</li></ul>
-            <p class="system__links"><a class="link" href="work/mars-rover-3d.html">Case study <b>↗</b></a><a class="link" href="https://github.com/funny8kids/mars-rover-3d" target="_blank" rel="noopener">Source <b>↗</b></a></p>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ==================== METHOD ==================== -->
-    <section class="method" id="method" aria-labelledby="methodTitle">
-      <div class="method__head">
-        <p class="eyebrow eyebrow--a">06 / How the work is made</p>
-        <h2 id="methodTitle">Rules that held<br><em>across every repo.</em></h2>
-      </div>
-      <ol class="method__list">
-        <li><span class="method__no mono">01</span><h3>Understand before decorating</h3><p>Information, path and hierarchy come first; the visual system should make the structure easier to feel, not louder.</p></li>
-        <li><span class="method__no mono">02</span><h3>One strong memory</h3><p>A single precise interaction is worth more than ten effects competing for attention.</p></li>
-        <li><span class="method__no mono">03</span><h3>Design for the constraint</h3><p>Performance, touch, keyboard, reduced motion and a phone without a GPU are part of the work, not a patch.</p></li>
-        <li><span class="method__no mono">04</span><h3>Keep the human in the loop</h3><p>An agent proposes; a person decides. Every tool here has a place where the machine stops and waits.</p></li>
-      </ol>
-    </section>
-
-    <!-- ==================== CONTACT ==================== -->
-    <section class="contact" id="contact" aria-labelledby="contactTitle">
-      <div class="contact__inner">
-        <p class="eyebrow eyebrow--b">07 / Open a channel</p>
-        <h2 id="contactTitle">Have an<br><em>interesting problem?</em></h2>
-        <p class="contact__lead">
-          A project, a collaboration, open source, or a “how did you build that?”.
-          This site is static HTML — no trackers, no build step, no server.
-        </p>
-        <p class="contact__email"><a href="mailto:funny8kids@proton.me">funny8kids@proton.me <b>↗</b></a></p>
-        <p class="contact__links">
-          <a class="link" href="https://github.com/funny8kids" target="_blank" rel="noopener">GitHub <b>↗</b></a>
-          <a class="link" href="work/index.html">Case studies <b>↗</b></a>
-          <a class="link" href="about.html">The operator <b>↗</b></a>
-        </p>
       </div>
     </section>
   </main>
 
   <footer class="colophon">
-    <p><b>SHADOW TRACK</b> 影轨 — two tracks, one person</p>
-    <p class="colophon__mid">DOMINIC JAMIL © 2026 · STATIC HTML · NO TRACKERS · WEBGL + DOM</p>
-    <p><a href="about.html">About</a> · <a href="lab.html">Lab</a> · <a href="contact.html">Contact</a></p>
+    <div class="wrap">
+      <div class="colophon__row">
+        <p>器物志 · CABINET OF MADE THINGS</p>
+        <p>Dominic Jamil © <span data-year>2026</span></p>
+      </div>
+      <div class="colophon__row">
+        <p>数据读取于 2026-12-05</p>
+        <p><a href="about.html">馆长室</a> · <a href="lab.html">修复室</a> · <a href="contact.html">留言簿</a> · <a href="https://github.com/funny8kids" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </div>
   </footer>
 
-  <!-- ==================== OVERLAYS ==================== -->
-  <aside class="index-panel" id="sheetIndex" role="dialog" aria-modal="true" aria-labelledby="indexTitle" hidden>
-    <div class="index-panel__head">
-      <div><p class="eyebrow">Index / 08 plates</p><h2 id="indexTitle">Every section</h2></div>
-      <button class="panel__close" id="indexClose" type="button" aria-label="Close index">×</button>
-    </div>
-    <ul class="index-panel__list">
-      <li><a href="#top"><span class="mono">00</span><b>Shadow Track</b><i>Two tracks, one person</i></a></li>
-      <li><a href="#premise"><span class="mono">01</span><b>Premise</b><i>Why every tool has two tracks</i></a></li>
-      <li><a href="#flagship"><span class="mono">02</span><b>ShadowSurf</b><i>Flagship — the shadow browser</i></a></li>
-      <li><a href="#atlas"><span class="mono">03</span><b>The atlas</b><i>Fourteen repositories</i></a></li>
-      <li><a href="#problems"><span class="mono">04</span><b>Open problems</b><i>A registry in the dark</i></a></li>
-      <li><a href="#systems"><span class="mono">05</span><b>Case studies</b><i>Three systems, opened up</i></a></li>
-      <li><a href="#method"><span class="mono">06</span><b>Method</b><i>Rules that held</i></a></li>
-      <li><a href="#contact"><span class="mono">07</span><b>Contact</b><i>Open a channel</i></a></li>
-    </ul>
-    <p class="index-panel__foot">
-      <span class="mono">Keyboard: 1–5 jump · I index · ? controls</span>
-      <a class="link" href="https://github.com/funny8kids" target="_blank" rel="noopener">GitHub <b>↗</b></a>
-    </p>
-  </aside>
-
-  <aside class="index-panel" id="helpPanel" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
-    <div class="index-panel__head">
-      <div><p class="eyebrow">Controls</p><h2 id="helpTitle">Operate the page</h2></div>
-      <button class="panel__close" id="helpClose" type="button" aria-label="Close controls">×</button>
-    </div>
-    <dl class="index-panel__list help__list">
-      <div><dt>1 – 5</dt><dd>Jump to a section</dd></div>
-      <div><dt>I</dt><dd>Open the index</dd></div>
-      <div><dt>?</dt><dd>This panel</dd></div>
-      <div><dt>Esc</dt><dd>Close any overlay</dd></div>
-      <div><dt>Move</dt><dd>Steer the tracks with the pointer</dd></div>
-    </dl>
-  </aside>
-
-  <div class="readout" aria-hidden="true">
-    <span id="readSection">TRACK A / HUMAN</span>
-    <span id="readFps">—</span>
-  </div>
-
-  <div class="sr-only" id="live" aria-live="polite"></div>
-
-  <noscript>
-    <style>#tracks{display:none}.readout{display:none}</style>
-  </noscript>
-
-  <script src="assets/vendor/three.min.js"></script>
-  <script src="assets/js/repos.js"></script>
-  <script src="assets/js/shadow.js"></script>
+  <script src="assets/js/specimens.js"></script>
+  <script src="assets/js/sound.js"></script>
+  <script src="assets/js/cabinet.js"></script>
+  <script type="module" src="assets/js/cabinet3d.js"></script>
 </body>
 </html>

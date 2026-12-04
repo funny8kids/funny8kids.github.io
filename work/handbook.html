@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f2ede4">
+  <title>No. 02 AI Agent Handbook · 器物志</title>
+  <meta name="description" content="AI Agent 手册：220 页、21 章、6 个离线实验。原理给公式，结论给出处，案例给真实源码路径。展柜内是手册自绘的六张图解。">
+  <meta name="author" content="Dominic Jamil">
+  <meta property="og:title" content="No. 02 AI Agent Handbook · 器物志">
+  <meta property="og:description" content="220 页、21 章，把话说实。">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="../assets/img/handbook/02-agent-loop.svg">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/Newsreader-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/cabinet.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="veil" aria-hidden="true">
+    <svg class="veil__glyph" viewBox="0 0 32 32" focusable="false">
+      <rect x="3.5" y="7.5" width="25" height="17" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M3.5 16h25M16 7.5v17" stroke="currentColor" stroke-width=".9"/>
+      <path d="M8 12h4M20 12h4M8 20h4M20 20h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <span class="veil__word">器物志</span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <a class="masthead__mark" href="../index.html" aria-label="器物志，回到展厅">
+      <svg class="masthead__glyph" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect x="3.5" y="7.5" width="25" height="17" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M3.5 16h25M16 7.5v17" stroke="currentColor" stroke-width="1"/>
+        <path d="M8 12h4M20 12h4M8 20h4M20 20h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+      <span class="masthead__word">
+        <b>器物志</b>
+        <small>CABINET OF MADE THINGS</small>
+      </span>
+    </a>
+
+    <nav class="masthead__nav" aria-label="主导航">
+      <a href="../index.html">展厅</a>
+      <a href="../about.html">馆长室</a>
+      <a href="../lab.html">修复室</a>
+      <a href="../contact.html">留言簿</a>
+    </nav>
+
+    <button class="chip" type="button" data-sound aria-pressed="false">
+      <span class="chip__dot" aria-hidden="true"></span>
+      <span class="chip__label">声音 · 关</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <article>
+
+      <div class="wrap">
+        <header class="specimen__head">
+          <div>
+            <p class="specimen__no">No. 02 · 书 BOOK</p>
+            <h1 class="specimen__name">AI Agent Handbook</h1>
+            <p class="specimen__cn">AI Agent 手册</p>
+            <p class="specimen__line">
+              220 页、21 章，把话说实：原理给公式，结论给出处，案例给真实源码路径。
+              <span class="en">220 pages across 21 chapters, and every page has to show its work.</span>
+            </p>
+          </div>
+
+          <aside class="card" aria-label="展签" data-tilt="6">
+            <p class="card__no">No. 02</p>
+            <h2 class="card__title">AI Agent 手册</h2>
+            <p class="card__sub">从原理到生产 · 开源（MIT）</p>
+            <dl>
+              <dt>语言</dt><dd>Python · Markdown</dd>
+              <dt>篇幅</dt><dd>220 页 · 21 章</dd>
+              <dt>离线实验</dt><dd>6 个 · 纯标准库 · 零 API Key</dd>
+              <dt>图</dt><dd>281 张</dd>
+              <dt>含公式页</dt><dd>128 页</dd>
+              <dt>索引项目</dt><dd>323 个</dd>
+              <dt>创建</dt><dd>2026-09-10</dd>
+              <dt>最近整理</dt><dd>2026-09-30</dd>
+            </dl>
+            <p class="entry__links">
+              <a class="link" href="https://github.com/funny8kids/ai-agent-handbook" target="_blank" rel="noopener">仓库 ↗</a>
+              <a class="link" href="https://violetnotes.gitbook.io/violetnotes-docs" target="_blank" rel="noopener">在线阅读 ↗</a>
+            </p>
+          </aside>
+        </header>
+      </div>
+
+      <!-- ================= 展柜 ================= -->
+      <section class="section" id="vitrine" aria-labelledby="vitTitle">
+        <div class="wrap">
+          <div class="section__head reveal">
+            <div>
+              <p class="eyebrow"><b>01</b> / 展柜 · The vitrine</p>
+              <h2 class="h2" id="vitTitle">六张图解，<em>six figures.</em></h2>
+            </div>
+            <p class="lede">六张图解都是手册自己画的。</p>
+          </div>
+
+          <div class="vitrine reveal" data-vitrine data-tilt="3">
+            <div class="vitrine__glass">
+              <img class="vitrine__img" src="../assets/img/handbook/02-agent-loop.svg"
+                alt="手册第 2 章图解：Agent 核心循环——感知、规划、行动、观察四步成环，右侧是 LLM 推理、工具、记忆三项支撑">
+              <div class="vitrine__sheen" aria-hidden="true"></div>
+            </div>
+            <p class="vitrine__caption">
+              <span data-caption>第 2 章 · Agent 核心循环：感知 → 规划 → 行动 → 观察</span>
+              <span data-credit>docs/.gitbook/assets/02-agent-loop.svg</span>
+            </p>
+            <div class="thumbs" role="group" aria-label="展品缩略图">
+              <button class="thumb" type="button" aria-current="true"
+                data-src="../assets/img/handbook/02-agent-loop.svg"
+                data-alt="手册第 2 章图解：Agent 核心循环——感知、规划、行动、观察四步成环，右侧是 LLM 推理、工具、记忆三项支撑"
+                data-caption="第 2 章 · Agent 核心循环：感知 → 规划 → 行动 → 观察"
+                data-credit="docs/.gitbook/assets/02-agent-loop.svg">
+                <img src="../assets/img/handbook/02-agent-loop.svg" alt="" loading="lazy">
+              </button>
+              <button class="thumb" type="button" aria-current="false"
+                data-src="../assets/img/handbook/03-attention.svg"
+                data-alt="手册第 3 章图解：缩放点积注意力——输入 X 经 Q、K、V 三条投影，softmax 后加权求和"
+                data-caption="第 3 章 · 缩放点积注意力：一次矩阵乘法让所有词互看"
+                data-credit="docs/.gitbook/assets/03-attention.svg">
+                <img src="../assets/img/handbook/03-attention.svg" alt="" loading="lazy">
+              </button>
+              <button class="thumb" type="button" aria-current="false"
+                data-src="../assets/img/handbook/05-mcp-architecture.svg"
+                data-alt="手册第 5 章图解：MCP 架构——Host 内嵌 Client，一对一连接 Server，stdio 与 Streamable HTTP 两种传输"
+                data-caption="第 5 章 · MCP 架构：Host 内嵌 Client，一对一连接 Server"
+                data-credit="docs/.gitbook/assets/05-mcp-architecture.svg">
+                <img src="../assets/img/handbook/05-mcp-architecture.svg" alt="" loading="lazy">
+              </button>
+              <button class="thumb" type="button" aria-current="false"
+                data-src="../assets/img/handbook/06-rag-pipeline.svg"
+                data-alt="手册第 6 章图解：RAG 管线——索引侧切块、向量化、向量索引；查询侧重写、混合检索、重排、生成"
+                data-caption="第 6 章 · RAG 管线：索引侧 + 查询侧"
+                data-credit="docs/.gitbook/assets/06-rag-pipeline.svg">
+                <img src="../assets/img/handbook/06-rag-pipeline.svg" alt="" loading="lazy">
+              </button>
+              <button class="thumb" type="button" aria-current="false"
+                data-src="../assets/img/handbook/10-eval-layers.svg"
+                data-alt="手册第 10 章图解：Agent 评估四层指标——结果层、轨迹层、效率层、自省层"
+                data-caption="第 10 章 · Agent 评估四层指标"
+                data-credit="docs/.gitbook/assets/10-eval-layers.svg">
+                <img src="../assets/img/handbook/10-eval-layers.svg" alt="" loading="lazy">
+              </button>
+              <button class="thumb" type="button" aria-current="false"
+                data-src="../assets/img/handbook/16-continuous-batching.svg"
+                data-alt="手册第 16 章图解：静态批处理与连续批处理的对比——新请求在序列空位补位"
+                data-caption="第 16 章 · 静态批处理 vs 连续批处理"
+                data-credit="docs/.gitbook/assets/16-continuous-batching.svg">
+                <img src="../assets/img/handbook/16-continuous-batching.svg" alt="" loading="lazy">
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 展签 ================= -->
+      <section class="section" id="label" aria-labelledby="labelTitle">
+        <div class="wrap">
+          <div class="section__head reveal">
+            <div>
+              <p class="eyebrow"><b>02</b> / 展签 · Label notes</p>
+              <h2 class="h2" id="labelTitle">它凭什么值得收，<em>why it is here.</em></h2>
+            </div>
+            <p class="lede">一本持续更新的开源手册，规矩只有一条：把话说实。</p>
+          </div>
+
+          <div class="notes">
+            <article class="note-card reveal">
+              <b>01 · 把话说实</b>
+              <h3>每页都要能验算</h3>
+              <p>原理给公式与推导，结论给可点开的出处，案例给真实源码路径。128 页含公式，323 个索引项目，不做「听起来对」的泛泛之谈。</p>
+            </article>
+            <article class="note-card reveal">
+              <b>02 · 离线可跑</b>
+              <h3>六个实验，一台电脑</h3>
+              <p>6 个实验全部纯标准库、零 API Key、零依赖：ReAct 闭环、迷你 RAG、迷你 MCP、多角色协作、评测与 trace、护栏与真模型切换。输出是本机跑出的原文。</p>
+            </article>
+            <article class="note-card reveal">
+              <b>03 · 从零手写</b>
+              <h3>把一个 GPT 拆到能跑</h3>
+              <p>第 22 章用纯标准库从分词走到出字：前向、反向、真训练、采样、导出。权重导出 48,488 字节，训练 700 步、112.7 秒。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 构造 ================= -->
+      <section class="section" id="anatomy" aria-labelledby="anatTitle">
+        <div class="wrap">
+          <div class="section__head reveal">
+            <div>
+              <p class="eyebrow"><b>03</b> / 构造 · Anatomy</p>
+              <h2 class="h2" id="anatTitle">拆开看，<em>what is inside.</em></h2>
+            </div>
+            <p class="lede">二十一章。</p>
+          </div>
+
+          <div class="anatomy">
+            <section class="anatomy__group reveal">
+              <h3>基础与模型</h3>
+              <ul>
+                <li><b>01</b><span>AI 基础：AI / ML / DL 的关系、发展简史、机器学习与深度学习基础</span></li>
+                <li><b>02</b><span>Agent 基础：什么是 Agent、与 Workflow / Chatbot / Copilot 的区别、感知—规划—行动循环、自主性等级</span></li>
+                <li><b>03</b><span>LLM 基础：Transformer 与 Attention、Token 与上下文窗口、预训练与对齐、推理量化与部署</span></li>
+                <li><b>04</b><span>Prompt 与推理：结构化输出、CoT / ToT / GoT、ReAct、Reflexion、推理预算</span></li>
+              </ul>
+            </section>
+
+            <section class="anatomy__group reveal">
+              <h3>协议与记忆</h3>
+              <ul>
+                <li><b>05</b><span>工具调用与协议：Function Calling、MCP、A2A、工具权限与沙箱、Computer Use</span></li>
+                <li><b>06</b><span>记忆与 RAG：记忆类型、上下文工程、向量数据库、检索调优、GraphRAG、长上下文退化</span></li>
+                <li><b>07</b><span>规划与任务执行：任务分解与搜索</span></li>
+                <li><b>08</b><span>多智能体：监督者模式、辩论与投票</span></li>
+              </ul>
+            </section>
+
+            <section class="anatomy__group reveal">
+              <h3>工程与评估</h3>
+              <ul>
+                <li><b>09</b><span>框架与生态：LangChain、LangGraph、DSPy、Agents SDK、smolagents、Semantic Kernel、ADK</span></li>
+                <li><b>10</b><span>评估、安全与对齐：评估指标、基准、提示注入、越狱、权限沙箱</span></li>
+                <li><b>11</b><span>工程化与可观测性</span></li>
+                <li><b>12</b><span>应用案例：编程 Agent、浏览器自动化</span></li>
+                <li><b>16</b><span>AI 基础设施：推理与部署、批处理、缓存</span></li>
+                <li><b>17</b><span>具身智能</span></li>
+              </ul>
+            </section>
+
+            <section class="anatomy__group reveal">
+              <h3>资源与实验</h3>
+              <ul>
+                <li><b>13</b><span>资源库：论文、基准、数据集、课程</span></li>
+                <li><b>14</b><span>模板</span></li>
+                <li><b>18</b><span>2026 前沿：前沿模型地图、Agents API、Agent SDK、模型原生 harness、评估与安全</span></li>
+                <li><b>19</b><span>动手实验：六个离线实验</span></li>
+                <li><b>20</b><span>面试真题：十四类真题与岗位分档</span></li>
+                <li><b>22</b><span>从零手写一个大模型：分词 → 前向 → 反向 → 训练 → 采样 → 导出</span></li>
+                <li><b>23</b><span>术语表</span></li>
+              </ul>
+            </section>
+
+            <section class="anatomy__group reveal">
+              <h3>六个离线实验</h3>
+              <ul>
+                <li><b>Lab 1</b><span>最小 ReAct 闭环：Thought → Action → Observation、安全计算器、轨迹回放</span></li>
+                <li><b>Lab 2</b><span>手写迷你 RAG：切块、BM25 打分、上下文预算、带引用回答</span></li>
+                <li><b>Lab 3</b><span>手写迷你 MCP：两个真进程之间的 JSON-RPC，握手、能力发现、工具调用</span></li>
+                <li><b>Lab 4</b><span>三角色协作：Planner / Executor / Reviewer</span></li>
+                <li><b>Lab 5</b><span>评测与可观测：pass@1 与 trace 瀑布</span></li>
+                <li><b>Lab 6</b><span>护栏与真模型切换</span></li>
+              </ul>
+            </section>
+
+            <section class="anatomy__group reveal">
+              <h3>第 22 章的验收线</h3>
+              <ul>
+                <li><b>达标线</b><span>一页一页能验算的验收表</span></li>
+                <li><b>分词</b><span>文本变成整数，再原样变回来</span></li>
+                <li><b>前向</b><span>把形状链一路走到 logits</span></li>
+                <li><b>算力账</b><span>这个模型值多少钱</span></li>
+                <li><b>反向</b><span>手写梯度对撞数值梯度</span></li>
+                <li><b>训练</b><span>700 步、112.7 秒，和一条差点没过的线</span></li>
+                <li><b>采样</b><span>命中率 100% 的那一段，最不会说话</span></li>
+                <li><b>导出</b><span>48,488 字节的权重，和它离真部署还差的五件事</span></li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 出处 ================= -->
+      <section class="section" id="sources" aria-labelledby="srcTitle">
+        <div class="wrap">
+          <div class="section__head reveal">
+            <div>
+              <p class="eyebrow"><b>04</b> / 出处 · Sources</p>
+              <h2 class="h2" id="srcTitle">这些字从哪来，<em>where it comes from.</em></h2>
+            </div>
+            <p class="lede">仓库、在线、展品、许可。</p>
+          </div>
+
+          <ul class="sources reveal">
+            <li><b>仓库</b><span><a class="link" href="https://github.com/funny8kids/ai-agent-handbook" target="_blank" rel="noopener">github.com/funny8kids/ai-agent-handbook ↗</a></span></li>
+            <li><b>在线</b><span><a class="link" href="https://violetnotes.gitbook.io/violetnotes-docs" target="_blank" rel="noopener">violetnotes.gitbook.io/violetnotes-docs ↗</a></span></li>
+            <li><b>展品</b><span><code>docs/.gitbook/assets/</code> 下六张图解</span></li>
+            <li><b>许可</b><span>MIT</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <nav class="next" aria-label="回到展厅">
+          <span class="next__label">两只抽屉都看过了 · Back to the hall</span>
+          <a class="next__name" href="../index.html">回到展厅 →</a>
+        </nav>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap">
+      <div class="colophon__row">
+        <p>器物志 · CABINET OF MADE THINGS</p>
+        <p>Dominic Jamil © <span data-year>2026</span></p>
+      </div>
+      <div class="colophon__row">
+        <p>数据读取于 2026-12-05</p>
+        <p><a href="../index.html">展厅</a> · <a href="../about.html">馆长室</a> · <a href="../lab.html">修复室</a> · <a href="../contact.html">留言簿</a> · <a href="https://github.com/funny8kids" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/sound.js"></script>
+  <script src="../assets/js/cabinet.js"></script>
+</body>
+</html>

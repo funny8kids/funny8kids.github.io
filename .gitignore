@@ -34,3 +34,6 @@ __pycache__/
 # Candidate cuts for the re-cut sweep, served so the site-camera gates can name the file they graded
 # (?fig=_sweep/...). Scratch output, never shipped.
 /_sweep/
+
+# Full CJK fonts and other authoring inputs (see tools/subset_fonts.py)
+/.cache/

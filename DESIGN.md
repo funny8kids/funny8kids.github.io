@@ -1,122 +1,71 @@
-# SHADOW TRACK 影轨 — Design System
+# 器物志 · 设计系统
 
-A personal portfolio rendered as a **two-track instrument**: the human track (warm) and
-the shadow track (cool, agent-driven). The system is dark, editorial and quiet; every
-colour and every motion has one job.
+一只橡木抽屉柜，放在纸面上，光从左上角来。全站只有一套材质、一套光、一处红。
 
-Tokens live in `assets/css/base.css`; the home sheet is built by `assets/css/shadow.css`
-and `assets/js/shadow.js`; supporting pages by `assets/css/pages.css` and
-`assets/js/pages.js`.
-
----
-
-## 1. Concept
+## 1. 概念
 
 | | |
 | --- | --- |
-| **Track A — human** | `--track-a #ffb65c`. Warm amber: the cursor, the keystroke, the decision, the repaired arc, the open problem. |
-| **Track B — shadow** | `--track-b #4fd8ff`. Cool cyan: the agent, the parallel session, the solved problem, the signal that crosses the plate. |
-| **Violet** | `--violet #8a6bff`. The agent's second voice — the hub of every emblem, the accent word of one heading per page. |
+| 隐喻 | 私人博物馆：展厅、抽屉柜、展柜、展签、阅览室、馆长室、修复室、留言簿 |
+| 立场 | 收而不列。作品列表让人以为数量就是成绩，所以只收两件能被打开的东西 |
+| 光 | 全站唯一光源在左上；CSS 阴影、3D 主光、贴图高光方向一致 |
+| 动 | 抽屉是弹簧（k=150, c=19）；拉开抽屉时相机升高、后退，把展品图版抬到视线之上 |
 
-Rule: **one track per surface.** The home sheet is allowed both, because the whole
-premise is that they run in parallel; every other page picks one and stays with it
-(`.page--a` / `.page--b` on supporting pages).
+## 2. 颜色
 
-## 2. Colour
-
-| Token | Value | Role |
+| Token | 值 | 用途 |
 | --- | --- | --- |
-| `--void` | `#08080b` | Page ground. The only background. |
-| `--void-2` | `#0e0f15` | Raised card, hover surface. |
-| `--void-3` | `#15161e` | Hover inside the atlas grid. |
-| `--ink` | `#ece7dc` | Bone. Primary text. |
-| `--ink-soft` | `#a5a199` | Body copy. |
-| `--ink-dim` | `#8d8a84` | Muted labels — never below 4.5:1 on `--void`. |
-| `--line` / `--line-2` / `--line-3` | 12% / 24% / 42% white | Hairlines do all the structural work; there are no heavy borders and no shadows. |
-| `--track-a` / `--track-b` / `--violet` | see above | The three signal colours, used sparingly. |
+| `--paper` | `#f2ede4` | 纸面底色 |
+| `--paper-2 / 3 / 4` | `#ebe4d7` `#e1d8c8` `#d4c8b3` | 卡片、展柜底、压暗 |
+| `--ink` | `#1a1815` | 正文 |
+| `--ink-2` | `#453e36` | 次级正文 |
+| `--ink-3` | `#6b6358` | 标签、时间、注脚 |
+| `--oak` | `#8a6a4b` | 橡木（列表圆点、留言条左边线） |
+| `--felt` | `#27372f` | 绒布（展柜玻璃底） |
+| `--brass` | `#b08d4f` | 黄铜（钉、把手、标签夹） |
+| `--cinnabar` | `#b23a2e` | 唯一的红：编号、当前项、印、焦点环 |
 
-Depth comes from the field, the grain and the hairline grid — never from drop shadows or
-nested greys.
+红色只表示「这一件」：展品编号、当前缩略图、印章、键盘焦点。
 
-## 3. Typography
+## 3. 字体
 
-| Token | Face | Use |
+| 变量 | 字体 | 用途 |
 | --- | --- | --- |
-| `--display` | Clash Display 500/600 | Headings, uppercase, tight tracking (-.035em to -.055em). |
-| `--serif` | Instrument Serif (italic only) | One accent word per major heading — the editorial counterweight to the geometric sans. |
-| `--han` | LXGW WenKai / Source Han Serif SC | Chinese lines: the 影轨 mark, project Chinese names, annotations. |
-| `--body` | Iowan Old Style / Palatino / Georgia | Prose, set at 1.68 line-height. |
-| `--mono` | ui-monospace / Cascadia Mono | Instrument labels only: section numbers, captions, chips, readouts. Always uppercase with ≥ .06em tracking. |
+| `--display` | Newsreader（可变） | 拉丁标题与展品名 |
+| `--han` | Noto Serif SC 400/600 | 中文正文 |
+| `--han-display` | ZCOOL XiaoWei | 中文标题、印章 |
+| `--hand` | LXGW WenKai | 手写批注、署名、提示 |
+| `--mono` | 系统等宽 | 编号、标签、路径、日期 |
 
-**No text below 12px anywhere.** Mono labels are 12px; chips 12px; section counters 12px.
-Italic serif runs get their own line box (`line-height ≥ 1.12`, `display:inline-block`)
-so no glyph ever spills out of its heading, and letter-spaced Chinese runs carry a
-negative right margin so the trailing tracking space never pushes the box.
+汉字按站点实际用字裁剪成 woff2，完整字体不进仓库（`tools/subset_fonts.py`）。
 
-## 4. Layout
+## 4. 材质
 
-- One column of content, `--maxw 1500px`, gutters `clamp(1.15rem, 4.2vw, 4.2rem)`.
-- Sections breathe: `clamp(5rem, 11vw, 9rem)` of vertical padding, hairline separators
-  instead of cards.
-- Two-column spreads (premise, flagship, problems) collapse to one column under 1080px;
-  the home sheet's grids collapse at 760px.
-- The masthead (60px) and the readout strip (32px) are fixed. The colophon reserves the
-  strip's height, and `html` carries `scroll-padding-bottom`, so nothing is ever covered.
+`assets/img/tex/` 下四张贴图由 `tools/gen_materials.py` 用 FFT 滤波噪声生成，
+周期性可无缝平铺：橡木（拼板、年轮、棕眼）、绒布、纸、黄铜。
+CSS 背景与 three.js 贴图共用同一组文件。
 
-## 5. The instrument
+## 5. 组件
 
-**Field.** One WebGL2 renderer, one scene, one geometry, four materials — one per view
-(cover, canyon, machine, dunes). ~72 000 points ride an analytic curve; each point is
-displaced sideways by its lane, forming a ribbon. Track B is the same ribbon displaced
-and delayed, so the two strands are visible at once. Additive blending, no depth write,
-distance fade into the page ground.
-
-The field belongs to the cover: scrolling past it fades the canvas from 1 to 0.12, so
-the page below reads as an ambient whisper rather than noise behind the text.
-
-**Emblems.** Every repository gets a deterministic emblem: an FNV-1a hash of its name
-seeds a PRNG that lays out warm arcs on an outer ring, cool ticks on an inner ring and
-one violet hub, plus a single outlier spoke. Same name, same mark, forever.
-
-**Plates.** The three case studies use generated studies rather than screenshots:
-a graph field crossed by both tracks, a closed loop whose repair arc reaches back to
-its own start, and a dune horizon with a cold rover track across it.
-
-## 6. Motion
-
-| Element | Motion |
+| 组件 | 用途 |
 | --- | --- |
-| Field | Constant drift; the pointer nudges the camera ±7 units; scroll adds 0.0016 to the clock. |
-| Cover cue | A 1px rule that draws and retracts on a 2.8s loop. |
-| ShadowSurf demo | The shadow cursor eases at 0.055 (the human cursor at 0.12), acts, hands back, waits 2.2s, repeats. |
-| Problem field | A cool solver point travels to an open problem at 0.02/frame; on arrival the point dims and takes a cyan ring. |
-| Plates | Hover scales the image 1.02 and raises saturation. |
-| Emblems | Hover rotates the dial 6° over 0.6s. |
+| `.masthead` | 馆名、四个房间、声音开关 |
+| `.hall` / `.stage` | 展厅标题与抽屉柜画布 |
+| `.card` | 展签：编号、标题、事实表、链接 |
+| `.vitrine` / `.thumb` | 展柜玻璃、说明、缩略图切换 |
+| `.notes` / `.note-card` | 展签三栏 |
+| `.anatomy` / `.anatomy__group` | 构造：标签列 + 说明列 |
+| `.sources` | 出处与自检清单 |
+| `.bench` | 修复室工作台 |
+| `.guestbook` | 留言簿表单与留言条 |
+| `.plan` | 导览图（SVG 房间） |
+| `.next` | 房间之间的出口 |
 
-`prefers-reduced-motion` stops the loop, renders one static frame, and leaves the
-shadow demo at its first state.
+## 6. 动效与可达性
 
-## 7. Accessibility
-
-Skip link on every page; one `h1` per page; visible focus rings in `--track-b`;
-`aria-live` announces the current section; the index and controls panels are proper
-dialogs with focus moved in and restored on close; `hidden` is honoured on every
-overlay; all tap targets are at least 24px tall; muted text clears 4.5:1; the atlas
-filters are real buttons with `aria-pressed`; the problem canvas has a caption that
-names the problem under the pointer.
-
-## 8. Content rules
-
-Facts come from the public repositories and their READMEs. The atlas statistics are read
-from the GitHub API. No testimonials, client names, metrics, dates or numbers that the
-repositories do not state. Generative artwork is captioned as generative.
-
-## 9. Tooling
-
-| Tool | Purpose |
-| --- | --- |
-| `tools/probe.js` | Headless Chrome over CDP: console errors, WebGL state, one screenshot. |
-| `tools/shots.js` | The same, at a list of scroll positions and any viewport size. |
-| `tools/gen_plates.py` | Regenerates the case-study plates and the OG cover (Pillow + numpy). |
-
-`tools/` is development-only and is not loaded by the site.
+- `--ease: cubic-bezier(.22,.61,.36,1)`；揭示动画只在 `html.js` 下启用，无 JS 时内容始终可见
+- `prefers-reduced-motion`：抽屉直接到位，不做弹簧，揭示动画关闭
+- 无 WebGL：抽屉柜退化为两张目录卡（`.cabinet-fallback`），仍可进入两件展柜
+- 抽屉可用按钮与键盘操作（`aria-expanded`），缩略图用 `aria-current`
+- 声音默认关闭，状态记在 localStorage
+- 打印样式表：隐藏导航与表单，保留展签与出处

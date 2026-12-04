@@ -1,80 +1,50 @@
-# SHADOW TRACK 影轨 — Dominic Jamil
+# 器物志 · CABINET OF MADE THINGS
 
-**Two tracks run through this work.** The warm line is yours — the cursor, the keystroke,
-the decision. The cool line is the agent's: the one that drafts the reply, closes the
-incident, files the issue, keeps the browser working while you read.
+一个独立开发者的私人博物馆。展厅里只有一只抽屉柜，柜子里只有两件藏品：
+**No. 01 ShadowSurf**（影子浏览器）与 **No. 02 AI Agent Handbook**（220 页 / 21 章）。
+收而不列。
 
-That is not a metaphor here; it is the actual shape of the projects on this site.
-**ShadowSurf** puts a second agent in the same browser session. **Auto DevOps** closes the
-detect → analyse → repair loop while you watch the audit trail. The **AI Agent Handbook**
-documents the whole dual-track discipline across 220 pages.
+静态 HTML，无构建步骤，无第三方请求，无统计脚本。抽屉柜是 three.js 程序化建模，
+没有 GLB；WebGL 不可用时退化成两张目录卡。
 
-The home page is an atlas of all fourteen public repositories, each carrying an emblem
-generated from its own name.
-
-Static, browser-native, no framework, no build step, no trackers.
-
-## Local preview
+## 本地预览
 
 ```bash
 python -m http.server 8123
 # http://127.0.0.1:8123
 ```
 
-## Structure
+## 页面
 
-| File | Purpose |
+| 页面 | 房间 | 内容 |
+| --- | --- | --- |
+| `index.html` | 展厅 | 抽屉柜（WebGL）、馆藏目录、导览图、阅览室、馆长寄语 |
+| `work/shadowsurf.html` | 01 展柜 | 真实截图展柜、展签、构造、出处 |
+| `work/handbook.html` | 02 展柜 | 手册自绘的六张图解、展签、21 章构造、出处 |
+| `about.html` | 馆长室 | 自述、四条工作准则（原话照录）、联系方式 |
+| `lab.html` | 修复室 | 六个离线实验、本馆工具链、资产管线、本馆自检 |
+| `contact.html` | 留言簿 | 只存在访客浏览器里的留言簿（localStorage） |
+
+## 结构
+
+| 路径 | 作用 |
 | --- | --- |
-| `index.html` | The home sheet: cover, premise, flagship, atlas, problem field, case studies, method, contact |
-| `assets/css/base.css` | Design tokens, self-hosted fonts, primitives shared by every page |
-| `assets/css/shadow.css` | Layout of the home sheet |
-| `assets/css/pages.css` | Layout of the supporting pages (about / lab / contact / work) |
-| `assets/js/shadow.js` | The instrument: live dual-track WebGL field, ShadowSurf demo, atlas, problem field, overlays |
-| `assets/js/repos.js` | The repository dataset and the generative emblem generator |
-| `assets/js/pages.js` | Mobile navigation and the local-only signal form |
-| `assets/img/plate-*.webp` | Generative plates for the three case studies |
-| `work/` | Case studies: AI Agent Handbook, Auto DevOps, Mars Rover 3D |
-| `about.html` · `lab.html` · `contact.html` | Operator profile, working bench, direct channels |
-| `archive/` | Earlier versions of the site, kept for reference |
-| `tools/` | Local tooling: headless-Chrome probe, screenshot runner, plate generator |
+| `assets/css/cabinet.css` | 全站唯一样式表：纸、橡木、绒布、黄铜、一处朱红 |
+| `assets/js/cabinet3d.js` | 程序化抽屉柜：建模、材质、弹簧、拖拽、相机升降 |
+| `assets/js/cabinet.js` | 抽屉按钮、展柜切换、留言簿、无 WebGL 兜底 |
+| `assets/js/sound.js` | WebAudio 合成音（默认关闭） |
+| `assets/js/specimens.js` | 两件藏品的展签数据（柜内图版读取） |
+| `assets/img/tex/` | 四张程序化贴图：橡木、绒布、纸、黄铜 |
+| `assets/fonts/` | 6 个本地 woff2，汉字按实际用字裁剪 |
+| `tools/` | 开发期脚本：贴图生成、展品抓取、字体裁剪、无头验收 |
+| `pipeline/` | 旧的 Blender 资产管线，留作方法记录（本馆不再使用） |
+| `archive/` | 旧站备份，不参与新站，不进 sitemap |
 
-## The instrument
+## 数据
 
-- **Live field** — a single WebGL2 particle field, ~72 000 points, drawn as two tracks
-  running through the dark. Track A (warm) is the human one; Track B (cool) is the
-  shadow, offset in space and always slightly behind in time. The field belongs to the
-  cover and dims to a whisper below it.
-- **ShadowSurf demo** — a shadow agent works the same session: it picks a target,
-  travels to it, acts, and hands the result back. Your own cursor is the warm one.
-- **The atlas** — fourteen repositories, each with an emblem generated from its name:
-  a dial of warm arcs, cool ticks and one violet hub.
-- **Problem field** — open mathematical problems as points of light; an agent run closes
-  a point and it joins the ledger.
-- **Case plates** — generated studies for the three case studies, drawn in the site's own
-  two-track language.
+页面上的每个数字都来自 GitHub API 与各仓库自己的 README，读取于 2026-12-05。
+仓库会变；改动事实时只需要改对应页面与 `assets/js/specimens.js`。
 
-## Controls
+## 许可
 
-- `1` – `5`: jump to a section
-- `I`: open the index
-- `?`: controls
-- `Esc`: close any overlay
-- Pointer: steer the tracks; drag inside a case plate to tilt it
-
-## Accessibility
-
-Skip link, one `h1` per page, visible focus rings, a live region that announces the
-current section, and reduced-motion support (the field renders a single static frame and
-the demos stop moving). No text below 12px anywhere, and every muted label clears 4.5:1
-contrast on its surface.
-
-## Content
-
-Every project description comes from the public repositories and their READMEs; the
-atlas stats are read from the GitHub API. No testimonials, client names, metrics or
-dates have been invented.
-
-## Contact
-
-- GitHub: https://github.com/funny8kids
-- Email: funny8kids@proton.me
+站点代码 MIT。字体各自保留 OFL 许可文本（`assets/fonts/OFL-*.txt`）。

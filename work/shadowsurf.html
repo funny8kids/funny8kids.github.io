@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f2ede4">
+  <title>No. 01 ShadowSurf · 器物志</title>
+  <meta name="description" content="ShadowSurf 影子浏览器：人机双轨的 AI 原生浏览器。每个环境拆成人轨与影子轨，Agent 动手前要过闸门。展柜内是仓库自带的五张真实截图。">
+  <meta name="author" content="Dominic Jamil">
+  <meta property="og:title" content="No. 01 ShadowSurf · 器物志">
+  <meta property="og:description" content="你照常冲浪，影子在另一个 Space 里把活干完。">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="../assets/img/shadowsurf/console-dark.webp">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/Newsreader-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/cabinet.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="veil" aria-hidden="true">
+    <svg class="veil__glyph" viewBox="0 0 32 32" focusable="false">
+      <rect x="3.5" y="7.5" width="25" height="17" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M3.5 16h25M16 7.5v17" stroke="currentColor" stroke-width=".9"/>
+      <path d="M8 12h4M20 12h4M8 20h4M20 20h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <span class="veil__word">器物志</span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <a class="masthead__mark" href="../index.html" aria-label="器物志，回到展厅">
+      <svg class="masthead__glyph" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect x="3.5" y="7.5" width="25" height="17" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M3.5 16h25M16 7.5v17" stroke="currentColor" stroke-width="1"/>
+        <path d="M8 12h4M20 12h4M8 20h4M20 20h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+      <span class="masthead__word">
+        <b>器物志</b>
+        <small>CABINET OF MADE THINGS</small>
+      </span>
+    </a>
+
+    <nav class="masthead__nav" aria-label="主导航">
+      <a href="../index.html">展厅</a>
+      <a href="../about.html">馆长室</a>
+      <a href="../lab.html">修复室</a>
+      <a href="../contact.html">留言簿</a>
+    </nav>
+
+    <button class="chip" type="button" data-sound aria-pressed="false">
+      <span class="chip__dot" aria-hidden="true"></span>
+      <span class="chip__label">声音 · 关</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <article>
+
+      <div class="wrap">
+        <header class="specimen__head">
+          <div>
+            <p class="specimen__no">No. 01 · 机器 MACHINE</p>
+            <h1 class="specimen__name">ShadowSurf</h1>
+            <p class="specimen__cn">影子浏览器</p>
+            <p class="specimen__line">
+              你照常冲浪，影子在另一个 Space 里把活干完。AI 原生浏览器，人机双轨的 Agent 工作台。
+              <span class="en">You browse as usual; a shadow agent finishes the work in another space, behind a gate.</span>
+            </p>
+          </div>
+
+          <aside class="card" aria-label="展签" data-tilt="6">
+            <p class="card__no">No. 01</p>
+            <h2 class="card__title">ShadowSurf</h2>
+            <p class="card__sub">影子浏览器 · 开源（MIT）· 零遥测</p>
+            <dl>
+              <dt>语言</dt><dd>TypeScript</dd>
+              <dt>运行时</dt><dd>Electron 45 · React 19</dd>
+              <dt>测试</dt><dd>328 通过</dd>
+              <dt>平台</dt><dd>Windows x64 · 安装包 / 便携版</dd>
+              <dt>体积</dt><dd>10,024 KB</dd>
+              <dt>创建</dt><dd>2026-10-31</dd>
+              <dt>最近整理</dt><dd>2026-11-22</dd>
+            </dl>
+            <p class="entry__links">
+              <a class="link" href="https://github.com/funny8kids/ShadowSurf" target="_blank" rel="noopener">仓库 ↗</a>
+              <a class="link" href="https://github.com/funny8kids/ShadowSurf/releases" target="_blank" rel="noopener">下载 ↗</a>
+            </p>
+          </aside>
+        </header>
+      </div>
+
+      <!-- ================= 展柜 ================= -->
+      <section class="section" id="vitrine" aria-labelledby="vitTitle">
+        <div class="wrap">
+          <div class="section__head reveal">
+            <div>
+              <p class="eyebrow"><b>01</b> / 展柜 · The vitrine</p>
+              <h2 class="h2" id="vitTitle">五张截图，<em>five plates.</em></h2>
+            </div>
+            <p class="lede">五张截图，点缩略图换展品。</p>
+          </div>
+
+          <div class="vitrine reveal" data-vitrine data-tilt="3">
+            <div class="vitrine__glass">
+              <img class="vitrine__img" src="../assets/img/shadowsurf/browser-window.webp"
+                alt="ShadowSurf 双轨浏览器窗口：左侧是用户正在浏览的网页，中间是影子 Space 的独立会话，右侧是影子待命面板">
+              <div class="vitrine__sheen" aria-hidden="true"></div>
+            </div>
+            <p class="vitrine__caption">
+              <span data-caption>双轨浏览器窗口：人轨照常浏览，影子轨在独立 Space 里待命</span>
+              <span data-credit>docs/screenshots/browser-window.png</span>
+            </p>
+            <div class="thumbs" role="group" aria-label="展品缩略图">
+              <button class="thumb" type="button" aria-current="true"
+                data-src="../assets/img/shadowsurf/browser-window.webp"
+                data-alt="ShadowSurf 双轨浏览器窗口：左侧是用户正在浏览的网页，中间是影子 Space 的独立会话，右侧是影子待命面板"
+                data-caption="双轨浏览器窗口：人轨照常浏览，影子轨在独立 Space 里待命"
+                data-credit="docs/screenshots/browser-window.png">
+                <img src="../assets/img/shadowsurf/browser-window.webp" alt="" loading="lazy">
+              </button>
+              <button class="thumb" type="button" aria-current="false"
+                data-src="../assets/img/shadowsurf/console-dark.webp"
+                data-alt="ShadowSurf 控制台暗色主题：三个隔离环境、影子待命与批量开关"
+                data-caption="控制台 · 暗色：环境卡片、分组标签、批量与回收站"
+                data-credit="docs/screenshots/console-dark.png">
+                <img src="../assets/img/shadowsurf/console-dark.webp" alt="" loading="lazy">
+              </button>
+              <button class="thumb" type="button" aria-current="false"
+                data-src="../assets/img/shadowsurf/console-light.webp"
+                data-alt="ShadowSurf 控制台亮色主题：同一套环境卡片与工具栏"
+                data-caption="控制台 · 亮色：跟随系统 / 亮 / 暗三档，全量设计令牌"
+                data-credit="docs/screenshots/console-light.png">
+                <img src="../assets/img/shadowsurf/console-light.webp" alt="" loading="lazy">
+              </button>
+              <button class="thumb" type="button" aria-current="false"
+                data-src="../assets/img/shadowsurf/profile-drawer.webp"
+                data-alt="ShadowSurf 环境抽屉：指纹、代理、启动页与扩展绑定，一致性评分实时计算"
+                data-caption="环境抽屉：指纹、代理、启动页、扩展绑定，一致性评分实时计算"
+                data-credit="docs/screenshots/profile-drawer.png">
+                <img src="../assets/img/shadowsurf/profile-drawer.webp" alt="" loading="lazy">
+              </button>
+              <button class="thumb" type="button" aria-current="false"
+                data-src="../assets/img/shadowsurf/extensions.webp"
+                data-alt="ShadowSurf 扩展管理：登记解压目录，逐环境勾选"
+                data-caption="扩展管理：只登记解压目录，逐环境勾选，启动时装进该环境自己的 session"
+                data-credit="docs/screenshots/extensions.png">
+                <img src="../assets/img/shadowsurf/extensions.webp" alt="" loading="lazy">
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 展签 ================= -->
+      <section class="section" id="label" aria-labelledby="labelTitle">
+        <div class="wrap">
+          <div class="section__head reveal">
+            <div>
+              <p class="eyebrow"><b>02</b> / 展签 · Label notes</p>
+              <h2 class="h2" id="labelTitle">它凭什么值得收，<em>why it is here.</em></h2>
+            </div>
+            <p class="lede">三条设计底线。</p>
+          </div>
+
+          <div class="notes">
+            <article class="note-card reveal">
+              <b>01 · 两条轨道</b>
+              <h3>一个环境，两个你</h3>
+              <p>每个环境拆成人轨与影子轨：人轨保持手感不变，Agent 在同一环境的另一个 Space 里观察、点击、填表、取数。两条轨道共享同一套隔离环境（Cookie / Storage / 代理 / 指纹），但互不顶掉对方的标签页与回退栈。</p>
+            </article>
+            <article class="note-card reveal">
+              <b>02 · 动手前过闸门</b>
+              <h3>不可逆动作要人点头</h3>
+              <p>动作分 L0 / L1 / L2 三级。L2（支付、下单、删除）走操作系统原生确认窗，确认票绑定发起方，定时任务同样弹窗。拿到同意票后重新采快照、按可读名重新定位目标——确认框最多等 120 秒。</p>
+            </article>
+            <article class="note-card reveal">
+              <b>03 · 留痕</b>
+              <h3>审计是一条哈希链</h3>
+              <p>每条记录带前一条的哈希，<code>verify()</code> 从头重算。闸门记录永不因容量淘汰，链头被裁剪会单独判为 <code>head-truncated</code>，而不是假装完好。凭据统一经 <code>safeStorage</code> 封装。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 构造 ================= -->
+      <section class="section" id="anatomy" aria-labelledby="anatTitle">
+        <div class="wrap">
+          <div class="section__head reveal">
+            <div>
+              <p class="eyebrow"><b>03</b> / 构造 · Anatomy</p>
+              <h2 class="h2" id="anatTitle">拆开看，<em>what is inside.</em></h2>
+            </div>
+            <p class="lede">最后一格是它自己写下的已知限制。</p>
+          </div>
+
+          <div class="anatomy">
+            <section class="anatomy__group reveal">
+              <h3>环境与身份</h3>
+              <ul>
+                <li><b>环境</b><span>创建 / 克隆 / 批量新建（1–50）/ 软删除；分组、标签、收藏置顶。回收站只停运行时、不清分区，恢复后登录态还在。</span></li>
+                <li><b>指纹</b><span>40+ 面注入；Dedicated / Shared / Service Worker 与 OOPIF 走同一份注入源。Canvas 与 Audio 的噪声是 noise / off / block 三态，不是一个布尔量。</span></li>
+                <li><b>自检</b><span>页面内 16 项实测对照，输出 0–100 分与逐项失败原因；一致性不足在界面上标红，不冒充「已伪装」。</span></li>
+                <li><b>代理</b><span>http / https / SOCKS5；CONNECT 隧道真实探测出口 IP、时区、延迟，并按出口国家校准时区、语言与坐标。</span></li>
+              </ul>
+            </section>
+
+            <section class="anatomy__group reveal">
+              <h3>自动化</h3>
+              <ul>
+                <li><b>Agent 循环</b><span>快照（结构化可交互元素 <code>e1..eN</code>）→ 决策 → 执行 → 再观察；幻觉编号会被拒绝。</span></li>
+                <li><b>脚本</b><span>从历史任务导入步骤，回放不走模型；语义选择器定位，不依赖 CSS。</span></li>
+                <li><b>定时与预热</b><span>定时任务二选一：间隔分钟或每日 HH:MM；Cookie 预热串行访问、随机停留 1.5–3 秒。</span></li>
+                <li><b>拟人输入</b><span>逐字符随机间隔加思考停顿，四档（关 / 轻 / 中 / 慢）；节奏由主进程注入，页面不可自报。</span></li>
+                <li><b>接口</b><span>本地 HTTP API 只监听 127.0.0.1；MCP Server 走 stdio JSON-RPC，12 个工具，L2 动作回到同一道闸门。</span></li>
+              </ul>
+            </section>
+
+            <section class="anatomy__group reveal">
+              <h3>安全与审计</h3>
+              <ul>
+                <li><b>闸门</b><span><code>judgeMask</code> / <code>decideMaskGate</code> 判定表统一拦截；注入失败会禁用不可逆动作，状态不会静默回到 <code>ok</code>。</span></li>
+                <li><b>哈希链</b><span>每条带前一条哈希，从头重算；闸门记录永不淘汰。</span></li>
+                <li><b>凭据</b><span>种子、API Key、本地令牌、代理密码统一经 <code>safeStorage</code> 封装；降级时明确标注 <code>raw:</code>，不假装安全。</span></li>
+                <li><b>零遥测</b><span>没有账号、没有云端同步、没有远程日志。数据不出本机。</span></li>
+              </ul>
+            </section>
+
+            <section class="anatomy__group reveal">
+              <h3>已知限制</h3>
+              <ul>
+                <li><b>模型</b><span>Agent 机制用本地 mock 验证过完整链路，没跑过 10 步以上的真实任务；提示词还没被真实模型打磨。</span></li>
+                <li><b>网络层</b><span>TLS / JA3、HTTP2、TCP 栈特征在 Electron 层无法伪造，要等内核 fork。</span></li>
+                <li><b>字体</b><span>布局度量通道未拦截：用 <code>&lt;span&gt;</code> 加 <code>offsetWidth</code> 的量法仍拦不住。</span></li>
+                <li><b>并发</b><span>同一时刻只允许一个 Agent 任务；定时任务错过时间点不补跑。</span></li>
+                <li><b>存储</b><span>是原子 JSON 不是 SQLite；接口按 DAO 设计，换库不动上层。</span></li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 出处 ================= -->
+      <section class="section" id="sources" aria-labelledby="srcTitle">
+        <div class="wrap">
+          <div class="section__head reveal">
+            <div>
+              <p class="eyebrow"><b>04</b> / 出处 · Sources</p>
+              <h2 class="h2" id="srcTitle">这些字从哪来，<em>where it comes from.</em></h2>
+            </div>
+            <p class="lede">仓库、展品、许可。</p>
+          </div>
+
+          <ul class="sources reveal">
+            <li><b>仓库</b><span><a class="link" href="https://github.com/funny8kids/ShadowSurf" target="_blank" rel="noopener">github.com/funny8kids/ShadowSurf ↗</a></span></li>
+            <li><b>展品</b><span><code>docs/screenshots/</code> 下五张截图</span></li>
+            <li><b>许可</b><span>MIT © 2026 Violet Notes</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <nav class="next" aria-label="下一件藏品">
+          <span class="next__label">下一只抽屉 · Next drawer</span>
+          <a class="next__name" href="handbook.html">No. 02 AI Agent Handbook →</a>
+        </nav>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap">
+      <div class="colophon__row">
+        <p>器物志 · CABINET OF MADE THINGS</p>
+        <p>Dominic Jamil © <span data-year>2026</span></p>
+      </div>
+      <div class="colophon__row">
+        <p>数据读取于 2026-12-05</p>
+        <p><a href="../index.html">展厅</a> · <a href="../about.html">馆长室</a> · <a href="../lab.html">修复室</a> · <a href="../contact.html">留言簿</a> · <a href="https://github.com/funny8kids" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/sound.js"></script>
+  <script src="../assets/js/cabinet.js"></script>
+</body>
+</html>
